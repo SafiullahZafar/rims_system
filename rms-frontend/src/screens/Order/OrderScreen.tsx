@@ -355,7 +355,7 @@ export const OrderScreen: React.FC = () => {
         </div>
 
         {/* RIGHT: Cart panel */}
-        <div className="w-64 lg:w-72 xl:w-80 bg-white/80 backdrop-blur-2xl border-l border-white/50 flex-shrink-0 flex flex-col overflow-hidden">
+        <div className="w-64 lg:w-72 xl:w-80 bg-white/35 backdrop-blur-2xl border-l border-white/45 flex-shrink-0 flex flex-col overflow-hidden">
           <CartPanel compact cartItems={cartItems} cartNotes={cartNotes} cartCount={cartCount}
             subtotal={subtotal} tax={tax} total={total} customerName={customerName}
             tableDisplayCode={tableDisplayCode} currentTime={currentTime} editingNoteId={editingNoteId}

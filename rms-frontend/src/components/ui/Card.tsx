@@ -14,8 +14,8 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={twMerge(
           clsx(
-            'bg-white/82 backdrop-blur-xl border border-white/65 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all duration-200',
-            { 'hover:-translate-y-0.5 hover:bg-white/92 hover:border-[#FF7A10]/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.12)]': hoverable }
+            'bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-[0_12px_32px_rgba(0,0,0,0.12)] transition-all duration-200',
+            { 'hover:-translate-y-0.5 hover:bg-white/45 hover:border-white/70 hover:shadow-[0_16px_40px_rgba(0,0,0,0.16)]': hoverable }
           ),
           className
         )}

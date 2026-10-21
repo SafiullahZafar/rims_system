@@ -41,7 +41,7 @@ export const GlassBackground: React.FC = () => {
     <div className="fixed inset-0 pointer-events-none select-none overflow-hidden -z-20" aria-hidden="true">
       {/* Background Image Layer 1: Dashboard Sky Lounge */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
           activeModule === 'dashboard' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.dashboard})` }}
@@ -49,7 +49,7 @@ export const GlassBackground: React.FC = () => {
 
       {/* Background Image Layer 2: POS Operations & Fine Dining Hall */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
           activeModule === 'pos' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.pos})` }}
@@ -57,16 +57,14 @@ export const GlassBackground: React.FC = () => {
 
       {/* Background Image Layer 3: Management, Wine Cellar & Administration Lounge */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
           activeModule === 'management' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.management})` }}
       />
 
-      {/* Glassmorphism ambient overlays: soft tint and vignette to guarantee perfect contrast and readability */}
-      <div className="absolute inset-0 bg-slate-950/25 backdrop-blur-[2px]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/15" />
+      {/* Crisp, unblurred background image layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/15 pointer-events-none" />
     </div>
   );
 };

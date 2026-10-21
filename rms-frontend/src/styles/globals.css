@@ -4,7 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Modern Glassmorphic Design System Tokens ───────────────────────────── */
+/* ── Modern Crystal Glassmorphism Design System Tokens ───────────────────── */
 :root {
   --orange-50:  #FFF3E0;
   --orange-100: #FFE0B2;
@@ -16,13 +16,13 @@
   --orange-700: #CC5200;
 
   --bg:         transparent;
-  --card:       rgba(255, 255, 255, 0.82);
-  --card-hover: rgba(255, 255, 255, 0.92);
-  --surface:    rgba(255, 255, 255, 0.65);
-  --text:       #171A15;
-  --muted:      #4D524A;
-  --border:     rgba(255, 255, 255, 0.65);
-  --divider:    rgba(255, 255, 255, 0.40);
+  --card:       rgba(255, 255, 255, 0.32);
+  --card-hover: rgba(255, 255, 255, 0.45);
+  --surface:    rgba(255, 255, 255, 0.22);
+  --text:       #0F1310;
+  --muted:      #323730;
+  --border:     rgba(255, 255, 255, 0.45);
+  --divider:    rgba(255, 255, 255, 0.25);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,163 +39,191 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-weight: 400;
+  font-weight: 500;
   background-color: transparent;
 }
 
-/* ── Typography & Readability Enhancements ────────────────────────────────── */
-strong, b { font-weight: 700; }
+/* ── Sharp Typography & High-Contrast Readability ────────────────────────── */
+strong, b { font-weight: 800; }
 h1, h2, h3, h4, h5, h6 {
-  color: #121511;
+  color: #0A0D0B;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 /* ── Sleek Translucent Glass Scrollbars ───────────────────────────────────── */
 ::-webkit-scrollbar       { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(6px); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.6); }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 122, 16, 0.75); }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.50); backdrop-filter: blur(8px); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 122, 16, 0.85); }
 
 /* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ── Selection ───────────────────────────────────────────────────────────── */
-::selection { background: #FFCC80; color: #171A15; }
+::selection { background: #FF7A10; color: #ffffff; }
 
-/* ── Core Glassmorphism Components & Utilities ────────────────────────────── */
+/* ── Core Glassmorphism Components & Translucent Blur Cards ──────────────── */
 
-/* Glass Card */
+/* Pure Frosted Glass Card */
 .rms-card,
-.glass-card {
-  background: rgba(255, 255, 255, 0.82) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+.glass-card,
+div[class*="rounded-2xl"].bg-white,
+div[class*="rounded-3xl"].bg-white,
+div[class*="rounded-xl"].bg-white:not(button):not(input):not([role="tooltip"]),
+div[class*="bg-white/80"],
+div[class*="bg-white/85"] {
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.glass-card-hover:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(255, 122, 16, 0.45) !important;
-  box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.6) inset !important;
+div[class*="rounded-2xl"].bg-white:hover,
+div[class*="bg-white/80"]:hover,
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.70) !important;
+  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
 }
 
 /* Glass Panel / Container */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.80) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.60) !important;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08) !important;
+  background: rgba(255, 255, 255, 0.30) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.10) !important;
 }
 
-/* Glass Input */
-.rms-input,
-.glass-input {
-  background: rgba(255, 255, 255, 0.68) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  border-radius: 12px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text) !important;
-  width: 100%;
-  outline: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03) inset;
-  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-}
-.rms-input::placeholder,
-.glass-input::placeholder { color: rgba(77, 82, 74, 0.65); }
-.rms-input:focus,
-.glass-input:focus {
-  border-color: rgba(255, 122, 16, 0.65) !important;
-  background: rgba(255, 255, 255, 0.94) !important;
-  box-shadow: 0 0 0 3px rgba(255, 122, 16, 0.15);
+/* Floating Sidebar & Header Glass */
+aside,
+aside[class*="bg-white"],
+header,
+header[class*="bg-white"] {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow: 0 14px 40px 0 rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
 }
 
-/* Glass Buttons */
-.rms-btn-primary {
-  background: linear-gradient(135deg, #FF7A10 0%, #E86000 100%);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
-  padding: 10px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(255, 122, 16, 0.35);
-  transition: all 0.2s ease;
-}
-.rms-btn-primary:hover  {
-  background: linear-gradient(135deg, #FF8D30 0%, #F06A00 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 122, 16, 0.45);
-}
-.rms-btn-primary:active { transform: scale(0.98); }
-
-.rms-btn-secondary {
-  background: rgba(255, 255, 255, 0.70);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 12px;
-  padding: 10px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-}
-.rms-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.90);
-  border-color: rgba(255, 122, 16, 0.3);
-}
-
-/* Orange tint badges */
-.badge-orange {
-  background: rgba(255, 243, 224, 0.85);
-  backdrop-filter: blur(8px);
-  color: #CC5200;
-  border: 1px solid rgba(255, 183, 77, 0.45);
-  border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* ── Global Automatic Glass-Surface Stylings for All System Cards ────────── */
-div[class*="rounded-2xl"].bg-white,
-div[class*="rounded-3xl"].bg-white,
-div[class*="rounded-xl"].bg-white:not(button):not(input):not([role="tooltip"]) {
-  background-color: rgba(255, 255, 255, 0.82) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border-color: rgba(255, 255, 255, 0.65) !important;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
-}
-
-/* Glass table headers and sub-surfaces */
+/* Glass Sub-Surfaces, Table Headers & Inner Containers */
+thead,
 thead.bg-\[\#F7F5F2\],
 thead.bg-\[\#F4F2F0\],
 div.bg-\[\#F7F5F2\],
 div.bg-\[\#F4F2F0\],
-div.bg-\[\#ECEAE7\] {
-  background-color: rgba(255, 255, 255, 0.65) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border-color: rgba(255, 255, 255, 0.55) !important;
+div.bg-\[\#ECEAE7\],
+.custom-scrollbar thead {
+  background: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
 }
 
-/* Table rows hover effect on glass */
+/* Table rows on glass */
+tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+  transition: background 0.15s ease;
+}
 tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.30) !important;
+}
+
+/* Table typography contrast */
+td, th {
+  color: #0F1310 !important;
+  font-weight: 600;
+}
+th {
+  color: #262B24 !important;
+  font-weight: 800;
+}
+
+/* Glass Input */
+.rms-input,
+.glass-input,
+input,
+input.bg-white,
+input[class*="bg-white"] {
+  background: rgba(255, 255, 255, 0.30) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F1310 !important;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) inset;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.rms-input::placeholder,
+.glass-input::placeholder,
+input::placeholder { color: rgba(30, 35, 28, 0.65) !important; }
+.rms-input:focus,
+.glass-input:focus,
+input:focus {
+  border-color: rgba(255, 122, 16, 0.85) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 16, 0.25);
+}
+
+/* Glass Buttons */
+.rms-btn-primary {
+  background: linear-gradient(135deg, #FF7A10 0%, #E86000 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 122, 16, 0.40);
+  transition: all 0.2s ease;
+}
+.rms-btn-primary:hover  {
+  background: linear-gradient(135deg, #FF8D30 0%, #F06A00 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 122, 16, 0.50);
+}
+.rms-btn-primary:active { transform: scale(0.98); }
+
+.rms-btn-secondary {
+  background: rgba(255, 255, 255, 0.30) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #0F1310 !important;
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+.rms-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(255, 122, 16, 0.4);
+}
+
+/* Orange tint badges */
+.badge-orange {
+  background: rgba(255, 243, 224, 0.65) !important;
+  backdrop-filter: blur(8px);
+  color: #B34400 !important;
+  border: 1px solid rgba(255, 183, 77, 0.50);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 /* Borders refinement across glass layout */
@@ -204,5 +232,5 @@ tbody tr:hover {
 .border-\[\#1F221D\]\/10,
 .border-\[\#1F221D\]\/12,
 .border-\[\#1F221D\]\/15 {
-  border-color: rgba(255, 255, 255, 0.60) !important;
+  border-color: rgba(255, 255, 255, 0.40) !important;
 }

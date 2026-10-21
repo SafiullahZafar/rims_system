@@ -74,7 +74,7 @@ export const SalesBarChart: React.FC = () => {
   });
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full">
+    <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>

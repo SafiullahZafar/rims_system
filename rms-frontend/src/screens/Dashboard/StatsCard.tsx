@@ -24,9 +24,9 @@ export const StatsCard: React.FC<StatsCardProps> = ({
   trendPositive = true,
 }) => {
   return (
-    <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col justify-between gap-3 hover:border-[#FF7A10]/50 hover:bg-white/92 hover:-translate-y-0.5 transition-all">
+    <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_10px_30px_rgb(0,0,0,0.12)] flex flex-col justify-between gap-3 hover:border-[#FF7A10]/50 hover:bg-white/45 hover:-translate-y-0.5 transition-all">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-[#666A64] uppercase tracking-wider">{title}</span>
+        <span className="text-xs font-extrabold text-[#1F221D] uppercase tracking-wider">{title}</span>
         <div
           className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"
           style={{ backgroundColor: `${accent}15` }}

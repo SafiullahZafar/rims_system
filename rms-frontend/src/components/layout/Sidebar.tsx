@@ -44,13 +44,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
     <aside
       className={twMerge(
         clsx(
-          'h-full bg-white/75 backdrop-blur-2xl border border-white/60 rounded-2xl md:rounded-3xl flex flex-col transition-all duration-300 z-30 relative select-none shadow-[0_12px_40px_rgba(0,0,0,0.14)] overflow-hidden',
+          'h-full bg-white/35 backdrop-blur-xl border border-white/50 rounded-2xl md:rounded-3xl flex flex-col transition-all duration-300 z-30 relative select-none shadow-[0_14px_40px_rgba(0,0,0,0.16)] overflow-hidden',
           { 'w-64': !collapsed, 'w-[76px]': collapsed }
         )
       )}
     >
       {/* Brand Header with Hover Stretch / Compress Toggle */}
-      <div className={twMerge(clsx('h-16 flex items-center border-b border-white/40 flex-shrink-0 bg-white/40 backdrop-blur-md', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
+      <div className={twMerge(clsx('h-16 flex items-center border-b border-white/30 flex-shrink-0 bg-white/20 backdrop-blur-md', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
         {collapsed ? (
           <button
             onClick={onToggle}

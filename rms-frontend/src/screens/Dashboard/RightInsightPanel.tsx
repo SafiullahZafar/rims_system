@@ -20,18 +20,18 @@ export const RightInsightPanel: React.FC = () => {
   return (
     <div className="flex flex-col gap-5 h-full">
       {/* Top Performers Widget */}
-      <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+      <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)]">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-bold text-[#1F221D]">Top Performers</h3>
-          <span className="text-[11px] font-semibold text-[#666A64] bg-white/60 border border-white/60 px-2 py-0.5 rounded-full">Workspace data</span>
+          <span className="text-[11px] font-bold text-[#1F221D] bg-white/40 border border-white/50 px-2.5 py-0.5 rounded-full">Workspace data</span>
         </div>
-        <div className="py-7 text-center text-sm text-[#666A64]">
+        <div className="py-7 text-center text-sm font-medium text-[#2E332C]">
           Performance metrics will appear when this workspace has employee activity.
         </div>
       </div>
 
       {/* Real Time Sales Feed */}
-      <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex-1 flex flex-col">
+      <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] flex-1 flex flex-col">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-bold text-[#1F221D]">Real Time Sales</h3>
           <button

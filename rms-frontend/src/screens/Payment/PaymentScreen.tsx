@@ -124,7 +124,7 @@ export const PaymentScreen: React.FC = () => {
               return (
                 <button key={opt.id} onClick={() => setPaymentMethod(opt.id)}
                   className={`w-full flex items-center gap-4 p-4 lg:p-5 rounded-2xl border text-left transition-all active:scale-[0.99] shadow-xs ${
-                    isSelected ? 'bg-gradient-to-r from-[#FF7A10]/15 to-transparent backdrop-blur-md border-[#FF7A10]/50' : 'bg-white/80 backdrop-blur-xl border-white/60 hover:border-[#FF7A10]/30 hover:bg-white/95'
+                    isSelected ? 'bg-gradient-to-r from-[#FF7A10]/20 to-[#FF7A10]/05 backdrop-blur-md border-[#FF7A10]/60' : 'bg-white/30 backdrop-blur-xl border-white/50 hover:border-[#FF7A10]/40 hover:bg-white/45'
                   }`}
                 >
                   <div className={`w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${

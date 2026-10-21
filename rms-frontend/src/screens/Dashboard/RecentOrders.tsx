@@ -26,22 +26,22 @@ export const RecentOrders: React.FC = () => {
   const zones = [...new Set(displayTables.map((table) => table.section))].sort();
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 flex flex-col gap-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] h-full">
+    <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 flex flex-col gap-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] h-full">
       {/* Upper Part: Recent Sales Table */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold text-[#1F221D]">Recent Sales & Live Transactions</h3>
-            <p className="text-xs text-[#666A64]">Real-time transaction feed (Scroll to view all)</p>
+            <p className="text-xs text-[#353A32] font-semibold">Real-time transaction feed (Scroll to view all)</p>
           </div>
-          <span className="text-xs font-extrabold text-[#FF7A10] bg-[#FFF2E8]/85 border border-[#FF7A10]/30 px-3 py-1 rounded-full shadow-xs">
+          <span className="text-xs font-extrabold text-[#FF7A10] bg-[#FFF2E8]/85 border border-[#FF7A10]/40 px-3 py-1 rounded-full shadow-xs">
             {displayOrders.length} orders
           </span>
         </div>
 
-        <div className="overflow-y-auto max-h-[415px] border border-white/60 rounded-xl custom-scrollbar">
+        <div className="overflow-y-auto max-h-[415px] border border-white/40 rounded-xl custom-scrollbar">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-white/60 z-10">
+            <thead className="sticky top-0 bg-white/35 backdrop-blur-md border-b border-white/40 z-10">
               <tr>
                 <th className="py-2.5 px-3.5 text-[10px] uppercase tracking-wider font-extrabold text-[#666A64]">Order ID</th>
                 <th className="py-2.5 px-3.5 text-[10px] uppercase tracking-wider font-extrabold text-[#666A64]">Table</th>

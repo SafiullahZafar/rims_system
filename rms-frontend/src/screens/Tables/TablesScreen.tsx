@@ -18,35 +18,35 @@ const statusConfig: Record<DisplayStatus, {
   bg: string; badge: string; dot: string; label: string; numberColor: string;
 }> = {
   available: {
-    bg: 'bg-white/80 backdrop-blur-xl border-white/70 hover:border-[#2E7D32]/60 hover:bg-white/95 shadow-sm',
+    bg: 'bg-white/30 backdrop-blur-xl border-white/50 hover:border-[#2E7D32]/60 hover:bg-white/45 shadow-sm',
     badge: 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/25',
     dot: 'bg-[#2E7D32]',
     label: 'Available',
     numberColor: 'text-[#1F221D]',
   },
   occupied: {
-    bg: 'bg-white/85 backdrop-blur-xl border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/95 shadow-sm',
+    bg: 'bg-white/35 backdrop-blur-xl border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/50 shadow-sm',
     badge: 'bg-[rgba(255,122,16,0.12)] text-[#FF7A10] border-[#FF7A10]/30',
     dot: 'bg-[#FF7A10] animate-pulse',
     label: 'Occupied',
     numberColor: 'text-[#FF7A10] font-semibold',
   },
   'order-ready': {
-    bg: 'bg-white/85 backdrop-blur-xl border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/95 shadow-sm',
+    bg: 'bg-white/35 backdrop-blur-xl border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/50 shadow-sm',
     badge: 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/30',
     dot: 'bg-[#C62828] animate-ping',
     label: 'Order Ready!',
     numberColor: 'text-[#C62828] font-semibold',
   },
   served: {
-    bg: 'bg-white/85 backdrop-blur-xl border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/95 shadow-sm',
+    bg: 'bg-white/35 backdrop-blur-xl border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/50 shadow-sm',
     badge: 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/30',
     dot: 'bg-[#1565C0] animate-pulse',
     label: 'Food Served',
     numberColor: 'text-[#1565C0] font-semibold',
   },
   reserved: {
-    bg: 'bg-white/80 backdrop-blur-xl border-white/70 hover:border-[#555754]/50 hover:bg-white/95 shadow-sm',
+    bg: 'bg-white/30 backdrop-blur-xl border-white/50 hover:border-[#555754]/50 hover:bg-white/45 shadow-sm',
     badge: 'bg-[#555754]/10 text-[#555754] border-[#555754]/30',
     dot: 'bg-[#555754]',
     label: 'Reserved',
@@ -227,7 +227,7 @@ export const TablesScreen: React.FC = () => {
             { label: 'Food Served', count: counts.served,     border: 'border-[#1565C0]/20',  dot: 'bg-[#1565C0]' },
             { label: 'Reserved',    count: counts.reserved,   border: 'border-[#555754]/20',  dot: 'bg-[#555754]' },
           ].map((s) => (
-            <div key={s.label} className={`flex items-center gap-2 bg-white/80 backdrop-blur-md border ${s.border} rounded-2xl px-4 py-2.5 shadow-xs`}>
+            <div key={s.label} className={`flex items-center gap-2 bg-white/35 backdrop-blur-md border ${s.border} rounded-2xl px-4 py-2.5 shadow-xs`}>
               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${s.dot}`} />
               <span className="text-sm font-semibold text-[#1F221D]">{s.count}</span>
               <span className="text-xs text-[#555754] font-medium">{s.label}</span>

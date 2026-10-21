@@ -66,7 +66,7 @@ const KitchenCard: React.FC<{ order: KitchenOrder }> = ({ order }) => {
     'text-[#2E7D32] border-[#2E7D32]/20 hover:bg-[#2E7D32]/10';
 
   return (
-    <div className="bg-white/85 backdrop-blur-md border border-white/70 rounded-2xl p-4 flex flex-col gap-3 shadow-xs hover:border-[#FF7A10]/40 transition-all">
+    <div className="bg-white/35 backdrop-blur-md border border-white/50 rounded-2xl p-4 flex flex-col gap-3 shadow-xs hover:border-[#FF7A10]/50 hover:bg-white/45 transition-all">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[10px] font-medium text-[#555754] tracking-widest">#{order.id}</p>

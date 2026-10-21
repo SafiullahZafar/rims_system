@@ -161,7 +161,7 @@ export const LoginScreen: React.FC = () => {
       </div>
 
       {/* RIGHT FORM PANEL — Frosted Glass Panel */}
-      <div className="w-full lg:w-[45%] xl:w-[40%] bg-white/82 backdrop-blur-2xl border-l border-white/50 flex flex-col justify-between items-center p-6 sm:p-10 md:p-12 overflow-y-auto relative z-10 shadow-2xl">
+      <div className="w-full lg:w-[45%] xl:w-[40%] bg-white/35 backdrop-blur-2xl border-l border-white/40 flex flex-col justify-between items-center p-6 sm:p-10 md:p-12 overflow-y-auto relative z-10 shadow-2xl">
         {/* Mobile Header Logo */}
         <div className="lg:hidden flex items-center gap-2.5 mb-6">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] text-white flex items-center justify-center">
