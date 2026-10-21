@@ -267,13 +267,13 @@ export const OrderScreen: React.FC = () => {
       <div className="hidden md:flex flex-1 overflow-hidden min-h-0">
 
         {/* LEFT: Sidebar */}
-        <div className="w-44 lg:w-52 bg-white/75 backdrop-blur-xl border-r border-white/50 flex-shrink-0 p-3 lg:p-4 flex flex-col overflow-hidden">
+        <div className="w-44 lg:w-52 bg-white/20 backdrop-blur-md border-r border-white/40 flex-shrink-0 p-3 lg:p-4 flex flex-col overflow-hidden">
           <SidebarContent />
         </div>
 
         {/* MIDDLE: Header + grid */}
         <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/50 bg-white/75 backdrop-blur-xl flex-shrink-0">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/40 bg-white/20 backdrop-blur-md flex-shrink-0">
             <div className="flex items-center gap-2">
               <button onClick={() => navigate('/tables')}
                 className="p-1.5 bg-white/60 border border-white/60 rounded-xl text-[#4D524A] hover:text-[#1F221D] active:scale-90 shadow-xs">
@@ -355,7 +355,7 @@ export const OrderScreen: React.FC = () => {
         </div>
 
         {/* RIGHT: Cart panel */}
-        <div className="w-64 lg:w-72 xl:w-80 bg-white/35 backdrop-blur-2xl border-l border-white/45 flex-shrink-0 flex flex-col overflow-hidden">
+        <div className="w-64 lg:w-72 xl:w-80 bg-white/20 backdrop-blur-md border-l border-white/40 flex-shrink-0 flex flex-col overflow-hidden">
           <CartPanel compact cartItems={cartItems} cartNotes={cartNotes} cartCount={cartCount}
             subtotal={subtotal} tax={tax} total={total} customerName={customerName}
             tableDisplayCode={tableDisplayCode} currentTime={currentTime} editingNoteId={editingNoteId}

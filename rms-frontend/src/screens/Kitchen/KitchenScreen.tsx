@@ -66,7 +66,7 @@ const KitchenCard: React.FC<{ order: KitchenOrder }> = ({ order }) => {
     'text-[#2E7D32] border-[#2E7D32]/20 hover:bg-[#2E7D32]/10';
 
   return (
-    <div className="bg-white/35 backdrop-blur-md border border-white/50 rounded-2xl p-4 flex flex-col gap-3 shadow-xs hover:border-[#FF7A10]/50 hover:bg-white/45 transition-all">
+    <div className="bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl p-4 flex flex-col gap-3 shadow-xs hover:border-[#FF7A10]/50 hover:bg-white/30 transition-all">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[10px] font-medium text-[#555754] tracking-widest">#{order.id}</p>
@@ -131,8 +131,8 @@ export const KitchenScreen: React.FC = () => {
         {COLUMNS.map((col) => {
           const colOrders = orders.filter((o) => o.status === col.status);
           return (
-            <div key={col.status} className="flex flex-col bg-white/70 backdrop-blur-xl border border-white/60 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
-              <div className={`flex items-center justify-between px-5 py-4 border-t-4 ${col.topColor} bg-white border-b border-[#EBEBEB]`}>
+            <div key={col.status} className="flex flex-col bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl overflow-hidden shadow-[0_8px_24px_rgb(0,0,0,0.10)]">
+              <div className={`flex items-center justify-between px-5 py-4 border-t-4 ${col.topColor} bg-white/25 backdrop-blur-xs border-b border-white/40`}>
                 <div className="flex items-center gap-2">
                   {col.icon}
                   <span className="font-bold text-sm text-[#1F221D] tracking-tight">{col.label}</span>

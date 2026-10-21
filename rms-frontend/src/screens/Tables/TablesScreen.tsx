@@ -18,35 +18,35 @@ const statusConfig: Record<DisplayStatus, {
   bg: string; badge: string; dot: string; label: string; numberColor: string;
 }> = {
   available: {
-    bg: 'bg-white/30 backdrop-blur-xl border-white/50 hover:border-[#2E7D32]/60 hover:bg-white/45 shadow-sm',
+    bg: 'bg-white/20 backdrop-blur-md border-white/40 hover:border-[#2E7D32]/60 hover:bg-white/30 shadow-xs',
     badge: 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/25',
     dot: 'bg-[#2E7D32]',
     label: 'Available',
     numberColor: 'text-[#1F221D]',
   },
   occupied: {
-    bg: 'bg-white/35 backdrop-blur-xl border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/50 shadow-sm',
+    bg: 'bg-white/25 backdrop-blur-md border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/35 shadow-xs',
     badge: 'bg-[rgba(255,122,16,0.12)] text-[#FF7A10] border-[#FF7A10]/30',
     dot: 'bg-[#FF7A10] animate-pulse',
     label: 'Occupied',
     numberColor: 'text-[#FF7A10] font-semibold',
   },
   'order-ready': {
-    bg: 'bg-white/35 backdrop-blur-xl border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/50 shadow-sm',
+    bg: 'bg-white/25 backdrop-blur-md border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/35 shadow-xs',
     badge: 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/30',
     dot: 'bg-[#C62828] animate-ping',
     label: 'Order Ready!',
     numberColor: 'text-[#C62828] font-semibold',
   },
   served: {
-    bg: 'bg-white/35 backdrop-blur-xl border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/50 shadow-sm',
+    bg: 'bg-white/25 backdrop-blur-md border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/35 shadow-xs',
     badge: 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/30',
     dot: 'bg-[#1565C0] animate-pulse',
     label: 'Food Served',
     numberColor: 'text-[#1565C0] font-semibold',
   },
   reserved: {
-    bg: 'bg-white/30 backdrop-blur-xl border-white/50 hover:border-[#555754]/50 hover:bg-white/45 shadow-sm',
+    bg: 'bg-white/20 backdrop-blur-md border-white/40 hover:border-[#555754]/50 hover:bg-white/30 shadow-xs',
     badge: 'bg-[#555754]/10 text-[#555754] border-[#555754]/30',
     dot: 'bg-[#555754]',
     label: 'Reserved',
