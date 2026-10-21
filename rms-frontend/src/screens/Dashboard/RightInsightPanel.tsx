@@ -20,7 +20,7 @@ export const RightInsightPanel: React.FC = () => {
   return (
     <div className="flex flex-col gap-5 h-full">
       {/* Top Performers Widget */}
-      <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)]">
+      <div className="bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl p-5 shadow-[0_8px_24px_rgb(0,0,0,0.10)]">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-bold text-[#1F221D]">Top Performers</h3>
           <span className="text-[11px] font-bold text-[#1F221D] bg-white/40 border border-white/50 px-2.5 py-0.5 rounded-full">Workspace data</span>
@@ -31,7 +31,7 @@ export const RightInsightPanel: React.FC = () => {
       </div>
 
       {/* Real Time Sales Feed */}
-      <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] flex-1 flex flex-col">
+      <div className="bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl p-5 shadow-[0_8px_24px_rgb(0,0,0,0.10)] flex-1 flex flex-col">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-bold text-[#1F221D]">Real Time Sales</h3>
           <button
