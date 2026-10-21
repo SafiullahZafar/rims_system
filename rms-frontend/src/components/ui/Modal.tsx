@@ -28,19 +28,19 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
       <div
         ref={overlayRef}
         onClick={onClose}
-        className="absolute inset-0 bg-pos-bg/85 backdrop-blur-sm cursor-pointer"
+        className="absolute inset-0 bg-black/45 backdrop-blur-md cursor-pointer transition-all"
       />
 
       {/* Modal Container */}
       <div
         ref={containerRef}
-        className="relative bg-pos-card border border-white/[0.07] rounded-2xl w-full max-w-lg shadow-card p-6 z-10 flex flex-col gap-4"
+        className="relative bg-white/88 backdrop-blur-2xl border border-white/70 rounded-3xl w-full max-w-lg shadow-[0_20px_50px_rgba(0,0,0,0.2)] p-6 z-10 flex flex-col gap-4"
       >
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-pos-primary">{title}</h3>
+        <div className="flex items-center justify-between border-b border-white/40 pb-3">
+          <h3 className="text-lg font-black text-[#1F221D] tracking-tight">{title}</h3>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-pos-gray hover:text-white hover:bg-white/5 transition-all"
+            className="p-1.5 rounded-xl text-[#4D524A] hover:text-[#C62828] hover:bg-white/70 transition-all cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

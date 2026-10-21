@@ -22,7 +22,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   const data: BarData = payload[0].payload;
 
   return (
-    <div className="bg-white border border-[#E9E5E1] rounded-xl p-3 shadow-lg text-xs">
+    <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-xl p-3 shadow-xl text-xs">
       <p className="font-bold text-[#1F221D] mb-1">{label}</p>
       <div className="flex items-center justify-between gap-4">
         <span className="text-[#666A64]">Revenue:</span>
@@ -74,7 +74,7 @@ export const SalesBarChart: React.FC = () => {
   });
 
   return (
-    <div className="bg-white border border-[#E9E5E1] rounded-2xl p-5 shadow-sm flex flex-col h-full">
+    <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
@@ -83,7 +83,7 @@ export const SalesBarChart: React.FC = () => {
         </div>
 
         {/* Period Selector Tabs */}
-        <div className="flex items-center bg-[#F7F5F2] border border-[#E9E5E1] p-1 rounded-xl gap-1">
+        <div className="flex items-center bg-white/60 backdrop-blur-md border border-white/60 p-1 rounded-xl gap-1">
           {(['today', '7days', '30days'] as const).map((p) => (
             <button
               key={p}

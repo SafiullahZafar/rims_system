@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useOrderStore } from '../../store/useOrderStore';
 import { useAppStore } from '../../store/useAppStore';
@@ -71,50 +71,50 @@ export const PaymentScreen: React.FC = () => {
     <PageWrapper className="h-screen w-full flex flex-col lg:flex-row overflow-hidden bg-[#F4F2F0] font-sans select-none pb-[84px] lg:pb-0">
 
       {/* LEFT PANEL — Order Summary */}
-      <div className="w-full lg:w-80 xl:w-96 bg-white border-b lg:border-b-0 lg:border-r border-[#1F221D]/10 flex flex-col flex-shrink-0 h-[40vh] lg:h-full max-h-[40vh] lg:max-h-full overflow-hidden">
-        <div className="p-4 lg:p-5 border-b border-[#1F221D]/10 flex items-center gap-3 flex-shrink-0 bg-white">
-          <button onClick={() => navigate('/tables')} className="p-2 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl text-[#555754] hover:text-[#1F221D] transition-all active:scale-90">
+      <div className="w-full lg:w-80 xl:w-96 bg-white/75 backdrop-blur-2xl border-b lg:border-b-0 lg:border-r border-white/50 flex flex-col flex-shrink-0 h-[40vh] lg:h-full max-h-[40vh] lg:max-h-full overflow-hidden">
+        <div className="p-4 lg:p-5 border-b border-white/50 flex items-center gap-3 flex-shrink-0 bg-white/40 backdrop-blur-md">
+          <button onClick={() => navigate('/tables')} className="p-2 bg-white/60 border border-white/60 rounded-xl text-[#4D524A] hover:text-[#1F221D] transition-all active:scale-90 shadow-xs">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
             <h1 className="text-base lg:text-lg font-semibold text-[#1F221D] tracking-tight">Order Summary</h1>
-            <p className="text-[11px] text-[#555754] mt-0.5">Table {tableDisplayCode} · Dine In</p>
+            <p className="text-[11px] text-[#4D524A] mt-0.5">Table {tableDisplayCode} · Dine In</p>
           </div>
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-          <div className="w-14 h-14 rounded-2xl bg-[rgba(255,122,16,0.08)] border border-[#FF7A10]/20 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-[rgba(255,122,16,0.12)] border border-[#FF7A10]/30 flex items-center justify-center shadow-xs">
             <ChefHat className="w-7 h-7 text-[#FF7A10]" />
           </div>
           <p className="text-sm font-semibold text-[#1F221D] text-center">Order sent to kitchen</p>
-          <p className="text-xs text-[#555754]/60 text-center leading-relaxed">Food has been prepared. Collect payment to complete the order.</p>
+          <p className="text-xs text-[#4D524A] text-center leading-relaxed">Food has been prepared. Collect payment to complete the order.</p>
           {tableData?.orderId && (
-            <div className="bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl px-4 py-2 mt-1">
-              <p className="text-[10px] text-[#555754]/60 text-center">Order ID</p>
+            <div className="bg-white/70 backdrop-blur-md border border-white/60 rounded-xl px-4 py-2 mt-1 shadow-xs">
+              <p className="text-[10px] text-[#4D524A] text-center">Order ID</p>
               <p className="text-xs font-semibold text-[#1F221D] font-mono text-center">{tableData.orderId}</p>
             </div>
           )}
         </div>
 
-        <div className="hidden lg:block p-4 lg:p-5 border-t border-[#1F221D]/10 bg-[#F4F2F0] space-y-2 flex-shrink-0">
-          <div className="flex justify-between text-xs text-[#555754]">
-            <span>Subtotal</span><span className="text-[#1F221D]">PKR {subtotal.toFixed(2)}</span>
+        <div className="hidden lg:block p-4 lg:p-5 border-t border-white/50 bg-white/50 backdrop-blur-md space-y-2 flex-shrink-0">
+          <div className="flex justify-between text-xs text-[#4D524A]">
+            <span>Subtotal</span><span className="text-[#1F221D] font-semibold">PKR {subtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-xs text-[#555754]">
-            <span>Tax (10%)</span><span className="text-[#1F221D]">PKR {tax.toFixed(2)}</span>
+          <div className="flex justify-between text-xs text-[#4D524A]">
+            <span>Tax (10%)</span><span className="text-[#1F221D] font-semibold">PKR {tax.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-sm font-semibold border-t border-[#1F221D]/06 pt-2.5">
+          <div className="flex justify-between text-sm font-semibold border-t border-white/40 pt-2.5">
             <span className="text-[#1F221D]">Total</span>
-            <span className="text-[#FF7A10] text-base">PKR {total.toFixed(2)}</span>
+            <span className="text-[#FF7A10] text-base font-extrabold">PKR {total.toFixed(2)}</span>
           </div>
         </div>
       </div>
 
       {/* RIGHT PANEL — Payment Options */}
-      <div className="flex-1 flex flex-col h-[60vh] lg:h-full max-h-[60vh] lg:max-h-full overflow-hidden">
-        <div className="p-4 lg:p-6 border-b border-[#1F221D]/10 flex-shrink-0 bg-white">
+      <div className="flex-1 flex flex-col h-[60vh] lg:h-full max-h-[60vh] lg:max-h-full overflow-hidden bg-transparent">
+        <div className="p-4 lg:p-6 border-b border-white/50 flex-shrink-0 bg-white/75 backdrop-blur-2xl">
           <h2 className="text-base lg:text-lg font-semibold text-[#1F221D] tracking-tight">Select Payment Method</h2>
-          <p className="text-xs text-[#555754] mt-1">Choose how the customer would like to pay</p>
+          <p className="text-xs text-[#4D524A] mt-1">Choose how the customer would like to pay</p>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4 pb-24 lg:pb-6 scrollbar-none">
@@ -123,8 +123,8 @@ export const PaymentScreen: React.FC = () => {
               const isSelected = paymentMethod === opt.id;
               return (
                 <button key={opt.id} onClick={() => setPaymentMethod(opt.id)}
-                  className={`w-full flex items-center gap-4 p-4 lg:p-5 rounded-2xl border text-left transition-all active:scale-[0.99] ${
-                    isSelected ? 'bg-[rgba(255,122,16,0.08)] border-[#FF7A10]/30' : 'bg-white border-[#1F221D]/10 hover:border-[#1F221D]/20 hover:bg-[#F4F2F0]'
+                  className={`w-full flex items-center gap-4 p-4 lg:p-5 rounded-2xl border text-left transition-all active:scale-[0.99] shadow-xs ${
+                    isSelected ? 'bg-gradient-to-r from-[#FF7A10]/15 to-transparent backdrop-blur-md border-[#FF7A10]/50' : 'bg-white/80 backdrop-blur-xl border-white/60 hover:border-[#FF7A10]/30 hover:bg-white/95'
                   }`}
                 >
                   <div className={`w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${

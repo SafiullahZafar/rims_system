@@ -267,28 +267,28 @@ export const OrderScreen: React.FC = () => {
       <div className="hidden md:flex flex-1 overflow-hidden min-h-0">
 
         {/* LEFT: Sidebar */}
-        <div className="w-44 lg:w-52 bg-white border-r border-[#1F221D]/10 flex-shrink-0 p-3 lg:p-4 flex flex-col overflow-hidden">
+        <div className="w-44 lg:w-52 bg-white/75 backdrop-blur-xl border-r border-white/50 flex-shrink-0 p-3 lg:p-4 flex flex-col overflow-hidden">
           <SidebarContent />
         </div>
 
         {/* MIDDLE: Header + grid */}
         <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#1F221D]/10 bg-white flex-shrink-0">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/50 bg-white/75 backdrop-blur-xl flex-shrink-0">
             <div className="flex items-center gap-2">
               <button onClick={() => navigate('/tables')}
-                className="p-1.5 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl text-[#555754] hover:text-[#1F221D] active:scale-90">
+                className="p-1.5 bg-white/60 border border-white/60 rounded-xl text-[#4D524A] hover:text-[#1F221D] active:scale-90 shadow-xs">
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <h1 className="text-base font-semibold text-[#1F221D] tracking-tight">Choose Menu</h1>
             </div>
             <div className="relative w-48 lg:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#555754]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#4D524A]" />
               <input type="text" placeholder="Search here..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl text-xs text-[#1F221D] placeholder-[#555754]/50 outline-none focus:border-[#FF7A10]/40 transition-all" />
+                className="w-full pl-9 pr-4 py-2 bg-white/60 backdrop-blur-md border border-white/60 rounded-xl text-xs text-[#1F221D] placeholder-[#4D524A]/60 outline-none focus:border-[#FF7A10]/60 focus:bg-white/95 transition-all shadow-xs" />
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3 lg:p-4 min-h-0 bg-[#F4F2F0]">
+          <div className="flex-1 overflow-y-auto p-3 lg:p-4 min-h-0 bg-transparent">
             {filteredItems.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-48 text-center">
                 <AlertCircle className="w-10 h-10 text-[#1F221D]/10 mb-3" />
@@ -355,7 +355,7 @@ export const OrderScreen: React.FC = () => {
         </div>
 
         {/* RIGHT: Cart panel */}
-        <div className="w-64 lg:w-72 xl:w-80 bg-white border-l border-[#1F221D]/10 flex-shrink-0 flex flex-col overflow-hidden">
+        <div className="w-64 lg:w-72 xl:w-80 bg-white/80 backdrop-blur-2xl border-l border-white/50 flex-shrink-0 flex flex-col overflow-hidden">
           <CartPanel compact cartItems={cartItems} cartNotes={cartNotes} cartCount={cartCount}
             subtotal={subtotal} tax={tax} total={total} customerName={customerName}
             tableDisplayCode={tableDisplayCode} currentTime={currentTime} editingNoteId={editingNoteId}

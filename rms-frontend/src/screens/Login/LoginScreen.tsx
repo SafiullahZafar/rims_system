@@ -82,17 +82,17 @@ export const LoginScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F5F2] w-full overflow-hidden font-sans select-none">
+    <div
+      className="flex min-h-screen w-full overflow-hidden font-sans select-none relative bg-cover bg-center"
+      style={{ backgroundImage: 'url(/backgrounds/bg-dashboard.jpg)' }}
+    >
+      {/* Dark Ambient Frosted Glass Overlay */}
+      <div className="absolute inset-0 bg-slate-950/35 backdrop-blur-[1px] pointer-events-none" />
+
       {/* LEFT HERO BRANDING PANEL */}
-      <div
-        className="hidden lg:flex lg:w-[55%] xl:w-[60%] relative bg-cover bg-center p-12 flex-col justify-between overflow-hidden"
-        style={{
-          backgroundImage:
-            'url(https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2000&auto=format&fit=crop)',
-        }}
-      >
-        {/* Dark Warm Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1F221D]/90 via-[#1F221D]/60 to-[#1F221D]/40" />
+      <div className="hidden lg:flex lg:w-[55%] xl:w-[60%] relative p-12 flex-col justify-between overflow-hidden z-10">
+        {/* Soft radial glow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30 pointer-events-none" />
 
         {/* Top Header Logo */}
         <div className="relative z-10 flex items-center justify-between">
@@ -118,40 +118,40 @@ export const LoginScreen: React.FC = () => {
 
         {/* Center Hero Copy & Highlights */}
         <div className="relative z-10 max-w-xl space-y-6 my-auto">
-          <div className="inline-flex items-center gap-2 bg-[#FF7A10]/20 border border-[#FF7A10]/40 text-[#FF7A10] px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#FF7A10]/20 border border-[#FF7A10]/40 text-[#FF7A10] px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider backdrop-blur-md">
             <Sparkles className="w-4 h-4" /> Next-Gen Hospitality POS
           </div>
 
-          <h1 className="text-4xl xl:text-5xl font-black text-white leading-tight tracking-tight">
+          <h1 className="text-4xl xl:text-5xl font-black text-white leading-tight tracking-tight drop-shadow-md">
             Streamline Orders, Inventory & Staff Operations.
           </h1>
 
-          <p className="text-base text-white/80 leading-relaxed">
+          <p className="text-base text-white/85 leading-relaxed drop-shadow-sm">
             Real-time floor map sync, automated kitchen display queues, geofenced staff attendance, and instant sales analytics built for modern dining hospitality.
           </p>
 
           {/* Feature Badges Grid */}
           <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-white">
+            <div className="bg-white/12 backdrop-blur-xl border border-white/20 rounded-2xl p-3.5 text-white shadow-lg">
               <CheckCircle2 className="w-5 h-5 text-[#FF7A10] mb-1" />
               <p className="text-xs font-bold">Real-Time POS</p>
-              <p className="text-[10px] text-white/60">Floor map sync</p>
+              <p className="text-[10px] text-white/70">Floor map sync</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-white">
+            <div className="bg-white/12 backdrop-blur-xl border border-white/20 rounded-2xl p-3.5 text-white shadow-lg">
               <MapPin className="w-5 h-5 text-[#FF7A10] mb-1" />
               <p className="text-xs font-bold">Geofence Clock</p>
-              <p className="text-[10px] text-white/60">Shift perimeter</p>
+              <p className="text-[10px] text-white/70">Shift perimeter</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-white">
+            <div className="bg-white/12 backdrop-blur-xl border border-white/20 rounded-2xl p-3.5 text-white shadow-lg">
               <UserCheck className="w-5 h-5 text-[#FF7A10] mb-1" />
               <p className="text-xs font-bold">Smart Roles</p>
-              <p className="text-[10px] text-white/60">Permission matrix</p>
+              <p className="text-[10px] text-white/70">Permission matrix</p>
             </div>
           </div>
         </div>
 
         {/* Hero Footer Branding */}
-        <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-4 text-xs text-white/70">
+        <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-4 text-xs text-white/80">
           <span>AuraPOS Hospitality Enterprise Suite</span>
           <div className="flex items-center gap-1.5 font-medium">
             <span>Powered by</span>
@@ -160,8 +160,8 @@ export const LoginScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* RIGHT FORM PANEL */}
-      <div className="w-full lg:w-[45%] xl:w-[40%] bg-white flex flex-col justify-between items-center p-6 sm:p-10 md:p-12 overflow-y-auto">
+      {/* RIGHT FORM PANEL — Frosted Glass Panel */}
+      <div className="w-full lg:w-[45%] xl:w-[40%] bg-white/82 backdrop-blur-2xl border-l border-white/50 flex flex-col justify-between items-center p-6 sm:p-10 md:p-12 overflow-y-auto relative z-10 shadow-2xl">
         {/* Mobile Header Logo */}
         <div className="lg:hidden flex items-center gap-2.5 mb-6">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] text-white flex items-center justify-center">

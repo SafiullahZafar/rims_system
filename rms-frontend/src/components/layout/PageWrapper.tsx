@@ -15,8 +15,14 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({ children, className = 
     }
   }, []);
 
+  // Ensure root page containers are transparent so the ambient glassy wallpaper shows through
+  const sanitizedClassName = className
+    .replace(/\bbg-white\b/g, 'bg-transparent')
+    .replace(/\bbg-\[#F4F2F0\]\b/g, 'bg-transparent')
+    .replace(/\bbg-\[#F7F5F2\]\b/g, 'bg-transparent');
+
   return (
-    <div ref={containerRef} className={`w-full h-full ${className}`}>
+    <div ref={containerRef} className={`w-full h-full ${sanitizedClassName}`}>
       {children}
     </div>
   );

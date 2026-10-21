@@ -15,7 +15,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   const val = payload[0].value;
 
   return (
-    <div className="bg-white border border-[#E9E5E1] rounded-xl p-3 shadow-lg text-xs">
+    <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-xl p-3 shadow-xl text-xs">
       <p className="font-bold text-[#1F221D]">{label}</p>
       <p className="text-[#FF7A10] font-extrabold mt-1">Total Sales Index: {val}%</p>
     </div>
@@ -43,7 +43,7 @@ export const PerformanceTrendChart: React.FC = () => {
       ...totals,
     }));
   return (
-    <div className="bg-white border border-[#E9E5E1] rounded-2xl p-5 shadow-sm flex flex-col h-full">
+    <div className="bg-white/80 backdrop-blur-xl border border-white/70 rounded-2xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-base font-bold text-[#1F221D]">Sales Trend</h3>

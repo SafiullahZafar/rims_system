@@ -7,6 +7,8 @@ import { useAppStore } from '../../store/useAppStore';
 import { GuidedTour } from './GuidedTour';
 import { useLocation } from 'react-router-dom';
 
+import { GlassBackground } from './GlassBackground';
+
 interface AppShellProps {
   children: React.ReactNode;
   headerTitle: string;
@@ -37,19 +39,22 @@ export const AppShell: React.FC<AppShellProps> = ({ children, headerTitle, heade
   }, [isSuperAdmin, location.pathname, selectedBusinessId, tourSeenKey, userRole]);
 
   return (
-    <div className="w-full h-screen flex bg-white text-[#1F221D] font-sans overflow-hidden select-none relative">
-      {/* Floating Sidebar Container (Desktop & Tablet) */}
+    <div className="w-full h-screen flex text-[#1F221D] font-sans overflow-hidden select-none relative bg-transparent">
+      {/* Dynamic 3-Module Glass Wallpaper System */}
+      <GlassBackground />
+
+      {/* Floating Glass Sidebar Container (Desktop & Tablet) */}
       <div className="hidden md:block flex-shrink-0 h-full p-3 z-30">
         <Sidebar collapsed={sidebarCollapsed} onToggle={toggleSidebar} />
       </div>
 
       {/* Full Page Main Workspace Container */}
-      <div className="flex-1 flex flex-col min-w-0 h-full bg-white overflow-hidden relative">
-        {/* Workspace Top Header (Full Page Header) */}
+      <div className="flex-1 flex flex-col min-w-0 h-full bg-transparent overflow-hidden relative">
+        {/* Workspace Top Header (Full Page Glass Header) */}
         <Header title={headerTitle} breadcrumb={headerBreadcrumb} onMenuClick={toggleSidebar} onTakeTour={startTour} />
 
         {/* Dynamic Screen View Content */}
-        <main className="flex-1 flex flex-col overflow-hidden relative bg-white">
+        <main className="flex-1 flex flex-col overflow-hidden relative bg-transparent">
           {children}
         </main>
 

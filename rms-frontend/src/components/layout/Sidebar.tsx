@@ -44,17 +44,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
     <aside
       className={twMerge(
         clsx(
-          'h-full bg-white border border-[#E9E5E1] rounded-2xl md:rounded-3xl flex flex-col transition-all duration-300 z-30 relative select-none shadow-[0_4px_20px_rgba(31,34,29,0.05)] overflow-hidden',
+          'h-full bg-white/75 backdrop-blur-2xl border border-white/60 rounded-2xl md:rounded-3xl flex flex-col transition-all duration-300 z-30 relative select-none shadow-[0_12px_40px_rgba(0,0,0,0.14)] overflow-hidden',
           { 'w-64': !collapsed, 'w-[76px]': collapsed }
         )
       )}
     >
       {/* Brand Header with Hover Stretch / Compress Toggle */}
-      <div className={twMerge(clsx('h-16 flex items-center border-b border-[#E9E5E1] flex-shrink-0 bg-white', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
+      <div className={twMerge(clsx('h-16 flex items-center border-b border-white/40 flex-shrink-0 bg-white/40 backdrop-blur-md', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
         {collapsed ? (
           <button
             onClick={onToggle}
-            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] text-white flex items-center justify-center flex-shrink-0 shadow-xs transition-all duration-200 cursor-pointer group relative"
+            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] text-white flex items-center justify-center flex-shrink-0 shadow-md transition-all duration-200 cursor-pointer group relative hover:scale-105"
             title="Expand Sidebar (Stretch)"
           >
             <Command className="w-5 h-5 text-white group-hover:hidden transition-all" />
@@ -63,14 +63,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
         ) : (
           <>
             <div className="flex items-center gap-3 min-w-0 cursor-pointer" onClick={() => navigate('/dashboard')}>
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] flex items-center justify-center flex-shrink-0 shadow-xs relative">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF7A10] to-[#E86000] flex items-center justify-center flex-shrink-0 shadow-md relative">
                 <Command className="w-5 h-5 text-white" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-black text-lg text-[#1F221D] tracking-tight whitespace-nowrap">
                   Aura<span className="text-[#FF7A10]">POS</span>
                 </span>
-                <span className="text-[10px] font-extrabold text-[#666A64] tracking-wider uppercase -mt-1">
+                <span className="text-[10px] font-extrabold text-[#4D524A] tracking-wider uppercase -mt-1">
                   Hospitality Suite
                 </span>
               </div>
@@ -78,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
 
             <button
               onClick={onToggle}
-              className="p-1.5 rounded-xl bg-[#F7F5F2] border border-[#E9E5E1] text-[#666A64] hover:text-[#FF7A10] hover:bg-[#FFF2E8] hover:border-[#FF7A10]/30 transition-all cursor-pointer flex-shrink-0"
+              className="p-1.5 rounded-xl bg-white/60 border border-white/60 text-[#4D524A] hover:text-[#FF7A10] hover:bg-[#FFF2E8] hover:border-[#FF7A10]/40 transition-all cursor-pointer flex-shrink-0 shadow-xs"
               title="Collapse Sidebar (Compress)"
             >
               <PanelLeftClose className="w-4 h-4" />
@@ -96,7 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
           return (
             <div key={section} className="flex flex-col gap-0.5 mb-2">
               {!collapsed && (
-                <div className="px-3 pt-2 pb-1 text-[10px] font-extrabold text-[#666A64] uppercase tracking-wider">
+                <div className="px-3 pt-2 pb-1 text-[10px] font-extrabold text-[#2A2E28] uppercase tracking-wider">
                   {section}
                 </div>
               )}
@@ -119,13 +119,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
                         'flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 group relative cursor-pointer',
                         {
                           // Standard Active
-                          'bg-[#FF7A10] text-white shadow-sm': isActive && !item.isSpecial,
+                          'bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white shadow-md font-bold': isActive && !item.isSpecial,
                           // Standard Inactive
-                          'text-[#666A64] hover:text-[#1F221D] hover:bg-[#F7F5F2]': !isActive && !item.isSpecial,
+                          'text-[#2D312A] hover:text-[#1F221D] hover:bg-white/70 backdrop-blur-xs': !isActive && !item.isSpecial,
                           // Special Active (e.g. New Order)
-                          'bg-[#FF7A10] text-white font-bold shadow-sm': item.isSpecial && isActive,
+                          'bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white font-bold shadow-md': item.isSpecial && isActive,
                           // Special Inactive
-                          'bg-[#FFF2E8] text-[#FF7A10] border border-[#FF7A10]/20 hover:bg-[#FFE6D5] font-bold':
+                          'bg-[#FFF2E8]/80 text-[#FF7A10] border border-[#FF7A10]/30 hover:bg-[#FFE6D5] font-bold shadow-xs':
                             item.isSpecial && !isActive,
                         }
                       )
@@ -167,13 +167,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
       </nav>
 
       {/* Footer Profile & Collapse Toggle */}
-      <div className="px-3 py-3 border-t border-[#E9E5E1] flex flex-col gap-2.5 flex-shrink-0 bg-white">
+      <div className="px-3 py-3 border-t border-white/40 flex flex-col gap-2.5 flex-shrink-0 bg-white/40 backdrop-blur-md">
         <div className="flex items-center gap-2.5 px-1 overflow-hidden">
           <Avatar name={userName || 'User'} size="md" />
           {!collapsed && (
             <div className="flex flex-col min-w-0">
               <span className="text-xs font-bold text-[#1F221D] truncate">{userName || 'User'}</span>
-              <span className="text-[11px] text-[#666A64] truncate">{userRoleName || 'Staff'}</span>
+              <span className="text-[11px] text-[#4D524A] font-medium truncate">{userRoleName || 'Staff'}</span>
             </div>
           )}
         </div>

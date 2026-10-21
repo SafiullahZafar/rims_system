@@ -52,9 +52,15 @@ const DemoEntry: React.FC = () => {
   }, [navigate, setUserRole]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#F7F5F2] text-[#1F221D]">
-      <p className="font-bold">{error || 'Starting your demo workspace…'}</p>
-      {error && <button onClick={() => navigate('/login')} className="text-sm font-bold text-[#FF7A10]">Return to login</button>}
+    <div
+      className="min-h-screen flex flex-col items-center justify-center gap-3 relative bg-cover bg-center text-[#1F221D]"
+      style={{ backgroundImage: 'url(/backgrounds/bg-dashboard.jpg)' }}
+    >
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+      <div className="relative z-10 bg-white/85 backdrop-blur-xl border border-white/70 p-8 rounded-3xl shadow-2xl flex flex-col items-center gap-4">
+        <p className="font-bold text-[#1F221D]">{error || 'Starting your demo workspace…'}</p>
+        {error && <button onClick={() => navigate('/login')} className="text-sm font-bold text-[#FF7A10] hover:underline">Return to login</button>}
+      </div>
     </div>
   );
 };
@@ -97,7 +103,7 @@ export const App: React.FC = () => {
 
   if (isLogin) {
     return (
-      <div className="w-full min-h-screen bg-[#F7F5F2] text-[#1F221D] font-sans select-none">
+      <div className="w-full min-h-screen bg-transparent text-[#1F221D] font-sans select-none">
         <Routes>
           <Route path="/login" element={<LoginScreen />} />
         </Routes>

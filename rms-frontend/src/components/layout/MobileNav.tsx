@@ -44,7 +44,7 @@ export const MobileNav: React.FC = () => {
     .filter((item) => hasPermission(permissions, item.perm, item.path));
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-[#E9E5E1] px-2 flex items-center justify-start gap-2 overflow-x-auto z-40 select-none shadow-lg">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-2xl border-t border-white/50 px-2 flex items-center justify-start gap-2 overflow-x-auto z-40 select-none shadow-lg">
       {mobileItems.map((item) => {
         const Icon = item.icon;
         const isActive = activePath === item.path || (activePath === '/' && item.path === '/dashboard');

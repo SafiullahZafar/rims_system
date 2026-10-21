@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTableStore } from '../../store/useTableStore';
 import { useOrderStore } from '../../store/useOrderStore';
@@ -18,36 +18,36 @@ const statusConfig: Record<DisplayStatus, {
   bg: string; badge: string; dot: string; label: string; numberColor: string;
 }> = {
   available: {
-    bg: 'bg-white border-[#1F221D]/10 hover:border-[#2E7D32]/40 hover:bg-[#F4F2F0]',
-    badge: 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/20',
+    bg: 'bg-white/80 backdrop-blur-xl border-white/70 hover:border-[#2E7D32]/60 hover:bg-white/95 shadow-sm',
+    badge: 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/25',
     dot: 'bg-[#2E7D32]',
     label: 'Available',
     numberColor: 'text-[#1F221D]',
   },
   occupied: {
-    bg: 'bg-white border-[#FF7A10]/30 hover:border-[#FF7A10]/60 hover:bg-[#F4F2F0]',
-    badge: 'bg-[rgba(255,122,16,0.08)] text-[#FF7A10] border-[#FF7A10]/20',
+    bg: 'bg-white/85 backdrop-blur-xl border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/95 shadow-sm',
+    badge: 'bg-[rgba(255,122,16,0.12)] text-[#FF7A10] border-[#FF7A10]/30',
     dot: 'bg-[#FF7A10] animate-pulse',
     label: 'Occupied',
     numberColor: 'text-[#FF7A10] font-semibold',
   },
   'order-ready': {
-    bg: 'bg-white border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-[#F4F2F0]',
-    badge: 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/20',
+    bg: 'bg-white/85 backdrop-blur-xl border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/95 shadow-sm',
+    badge: 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/30',
     dot: 'bg-[#C62828] animate-ping',
     label: 'Order Ready!',
     numberColor: 'text-[#C62828] font-semibold',
   },
   served: {
-    bg: 'bg-white border-[#1565C0]/30 hover:border-[#1565C0]/60 hover:bg-[#F4F2F0]',
-    badge: 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/20',
+    bg: 'bg-white/85 backdrop-blur-xl border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/95 shadow-sm',
+    badge: 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/30',
     dot: 'bg-[#1565C0] animate-pulse',
     label: 'Food Served',
     numberColor: 'text-[#1565C0] font-semibold',
   },
   reserved: {
-    bg: 'bg-white border-[#555754]/20 hover:border-[#555754]/40 hover:bg-[#F4F2F0]',
-    badge: 'bg-[#555754]/10 text-[#555754] border-[#555754]/20',
+    bg: 'bg-white/80 backdrop-blur-xl border-white/70 hover:border-[#555754]/50 hover:bg-white/95 shadow-sm',
+    badge: 'bg-[#555754]/10 text-[#555754] border-[#555754]/30',
     dot: 'bg-[#555754]',
     label: 'Reserved',
     numberColor: 'text-[#555754]',
@@ -227,17 +227,17 @@ export const TablesScreen: React.FC = () => {
             { label: 'Food Served', count: counts.served,     border: 'border-[#1565C0]/20',  dot: 'bg-[#1565C0]' },
             { label: 'Reserved',    count: counts.reserved,   border: 'border-[#555754]/20',  dot: 'bg-[#555754]' },
           ].map((s) => (
-            <div key={s.label} className={`flex items-center gap-2 bg-white border ${s.border} rounded-2xl px-4 py-2.5`}>
+            <div key={s.label} className={`flex items-center gap-2 bg-white/80 backdrop-blur-md border ${s.border} rounded-2xl px-4 py-2.5 shadow-xs`}>
               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${s.dot}`} />
               <span className="text-sm font-semibold text-[#1F221D]">{s.count}</span>
               <span className="text-xs text-[#555754] font-medium">{s.label}</span>
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-1 bg-white border border-[#1F221D]/10 rounded-2xl p-1 self-start md:self-auto">
+        <div className="flex items-center gap-1 bg-white/75 backdrop-blur-md border border-white/60 rounded-2xl p-1 self-start md:self-auto shadow-xs">
           {sections.map((sec) => (
             <button key={sec} onClick={() => setFilterSection(sec)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${filterSection === sec ? 'bg-[#FF7A10] text-white' : 'text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7]'}`}>
+              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${filterSection === sec ? 'bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white shadow-sm' : 'text-[#4D524A] hover:text-[#1F221D] hover:bg-white/60'}`}>
               {sec === 'All' ? 'All Zones' : `Zone ${sec}`}
             </button>
           ))}

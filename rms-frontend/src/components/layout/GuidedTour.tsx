@@ -120,7 +120,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="guided-tour-title"
-        className="fixed z-[100] bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 w-[min(92vw,34rem)] max-h-[68vh] overflow-y-auto rounded-2xl border border-[#E9E5E1] bg-white p-5 shadow-2xl sm:p-6"
+        className="fixed z-[100] bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 w-[min(92vw,34rem)] max-h-[68vh] overflow-y-auto rounded-3xl border border-white/70 bg-white/88 backdrop-blur-2xl p-5 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
