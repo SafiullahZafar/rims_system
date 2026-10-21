@@ -47,7 +47,7 @@ export const RightInsightPanel: React.FC = () => {
           {orders.slice(0, 8).map((order) => (
             <div
               key={order.id}
-              className="flex items-center justify-between p-2.5 rounded-xl bg-[#F7F5F2] hover:bg-[#FFF2E8] border border-[#E9E5E1]/60 transition-colors"
+              className="flex items-center justify-between p-2.5 rounded-xl bg-white/20 hover:bg-white/35 border border-white/35 transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-[#FF7A10]/15 flex items-center justify-center text-[#FF7A10] font-bold text-xs">
@@ -55,12 +55,12 @@ export const RightInsightPanel: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-[#1F221D]">{order.tableId ? `Table ${tables.find((table) => table.id === order.tableId)?.number ?? order.tableId}` : 'Restaurant order'}</p>
-                  <p className="text-[10px] text-[#666A64]">Order #{order.id}</p>
+                  <p className="text-[10px] text-[#4D524A] font-medium">Order #{order.id}</p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-xs font-extrabold text-[#FF7A10]">${order.amount.toFixed(2)}</p>
-                <p className="text-[10px] text-[#666A64]">{order.time}</p>
+                <p className="text-[10px] text-[#4D524A] font-medium">{order.time}</p>
               </div>
             </div>
           ))}
@@ -68,7 +68,7 @@ export const RightInsightPanel: React.FC = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white border border-[#E9E5E1] rounded-2xl p-4 shadow-sm">
+      <div className="glass-card p-4">
         <h4 className="text-xs font-bold text-[#1F221D] uppercase tracking-wider mb-2.5">
           Quick Actions
         </h4>
@@ -81,8 +81,8 @@ export const RightInsightPanel: React.FC = () => {
                 onClick={() => navigate(action.path)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs transition-all cursor-pointer ${
                   action.primary
-                    ? 'col-span-2 bg-[#FF7A10] text-white hover:bg-[#E86000] justify-center shadow-xs'
-                    : 'bg-[#F7F5F2] text-[#1F221D] hover:bg-[#FFF2E8] hover:text-[#FF7A10] border border-[#E9E5E1]'
+                    ? 'col-span-2 bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white hover:brightness-110 justify-center shadow-xs'
+                    : 'bg-white/30 text-[#1F221D] hover:bg-white/50 hover:text-[#FF7A10] border border-white/40'
                 }`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" style={{ color: action.primary ? '#fff' : action.accent }} />

@@ -16,13 +16,13 @@
   --orange-700: #CC5200;
 
   --bg:         transparent;
-  --card:       rgba(255, 255, 255, 0.32);
-  --card-hover: rgba(255, 255, 255, 0.45);
-  --surface:    rgba(255, 255, 255, 0.22);
-  --text:       #0F1310;
-  --muted:      #323730;
-  --border:     rgba(255, 255, 255, 0.45);
-  --divider:    rgba(255, 255, 255, 0.25);
+  --card:       rgba(255, 255, 255, 0.22);
+  --card-hover: rgba(255, 255, 255, 0.32);
+  --surface:    rgba(255, 255, 255, 0.15);
+  --text:       #0A0D0B;
+  --muted:      #2A2E28;
+  --border:     rgba(255, 255, 255, 0.40);
+  --divider:    rgba(255, 255, 255, 0.20);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,52 +64,54 @@ h1, h2, h3, h4, h5, h6 {
 /* ── Selection ───────────────────────────────────────────────────────────── */
 ::selection { background: #FF7A10; color: #ffffff; }
 
-/* ── Core Glassmorphism Components & Translucent Blur Cards ──────────────── */
+/* ── Core Glassmorphism Components & Crystal Translucent Cards ───────────── */
 
-/* Pure Frosted Glass Card */
+/* Crystal Translucent Glass Card - Subtle Blur allows Background Image to Shine Through */
 .rms-card,
 .glass-card,
 div[class*="rounded-2xl"].bg-white,
 div[class*="rounded-3xl"].bg-white,
 div[class*="rounded-xl"].bg-white:not(button):not(input):not([role="tooltip"]),
 div[class*="bg-white/80"],
-div[class*="bg-white/85"] {
-  background: rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+div[class*="bg-white/85"],
+div[class*="bg-white/30"],
+div[class*="bg-white/32"],
+div[class*="bg-white/35"] {
+  background: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
   border-radius: 20px !important;
-  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.30) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 div[class*="rounded-2xl"].bg-white:hover,
 div[class*="bg-white/80"]:hover,
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.42) !important;
-  border-color: rgba(255, 255, 255, 0.70) !important;
-  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.30) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
 }
 
 /* Glass Panel / Container */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.30) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.10) !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.08) !important;
 }
 
-/* Floating Sidebar & Header Glass */
+/* Edge-to-Edge Glass Sidebar & Header */
 aside,
 aside[class*="bg-white"],
 header,
 header[class*="bg-white"] {
-  background: rgba(255, 255, 255, 0.35) !important;
-  backdrop-filter: blur(20px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.50) !important;
-  box-shadow: 0 14px 40px 0 rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  border-color: rgba(255, 255, 255, 0.40) !important;
 }
 
 /* Glass Sub-Surfaces, Table Headers & Inner Containers */

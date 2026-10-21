@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 
 export const EmployeePerformanceChart: React.FC = () => {
   return (
-    <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] flex flex-col h-full">
+    <div className="bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl p-5 shadow-[0_8px_24px_rgb(0,0,0,0.10)] flex flex-col h-full">
       {/* Chart Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>

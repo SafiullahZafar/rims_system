@@ -43,7 +43,7 @@ export const PerformanceTrendChart: React.FC = () => {
       ...totals,
     }));
   return (
-    <div className="bg-white/30 backdrop-blur-xl border border-white/50 rounded-2xl p-5 shadow-[0_12px_32px_rgb(0,0,0,0.12)] flex flex-col h-full">
+    <div className="bg-white/20 backdrop-blur-md border border-white/40 rounded-2xl p-5 shadow-[0_8px_24px_rgb(0,0,0,0.10)] flex flex-col h-full">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-base font-bold text-[#1F221D]">Sales Trend</h3>

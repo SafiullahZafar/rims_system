@@ -44,13 +44,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
     <aside
       className={twMerge(
         clsx(
-          'h-full bg-white/35 backdrop-blur-xl border border-white/50 rounded-2xl md:rounded-3xl flex flex-col transition-all duration-300 z-30 relative select-none shadow-[0_14px_40px_rgba(0,0,0,0.16)] overflow-hidden',
+          'h-full bg-white/20 backdrop-blur-md border-r border-white/40 flex flex-col transition-all duration-300 z-30 relative select-none shadow-[4px_0_24px_rgba(0,0,0,0.08)] overflow-hidden',
           { 'w-64': !collapsed, 'w-[76px]': collapsed }
         )
       )}
     >
-      {/* Brand Header with Hover Stretch / Compress Toggle */}
-      <div className={twMerge(clsx('h-16 flex items-center border-b border-white/30 flex-shrink-0 bg-white/20 backdrop-blur-md', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
+      {/* Brand Header with Hover Stretch / Compress Toggle - Exactly aligned with Top Bar (h-16) */}
+      <div className={twMerge(clsx('h-16 flex items-center border-b border-white/40 flex-shrink-0 bg-white/15 backdrop-blur-xs', { 'px-4 justify-between': !collapsed, 'px-3 justify-center': collapsed }))}>
         {collapsed ? (
           <button
             onClick={onToggle}
@@ -167,7 +167,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
       </nav>
 
       {/* Footer Profile & Collapse Toggle */}
-      <div className="px-3 py-3 border-t border-white/40 flex flex-col gap-2.5 flex-shrink-0 bg-white/40 backdrop-blur-md">
+      <div className="px-3 py-3 border-t border-white/40 flex flex-col gap-2.5 flex-shrink-0 bg-white/20 backdrop-blur-md">
         <div className="flex items-center gap-2.5 px-1 overflow-hidden">
           <Avatar name={userName || 'User'} size="md" />
           {!collapsed && (

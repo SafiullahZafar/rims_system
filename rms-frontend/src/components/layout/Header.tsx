@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ title, breadcrumb, onMenuClick, 
     d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
   return (
-    <header className="h-16 bg-white/35 backdrop-blur-xl border-b border-white/40 px-6 flex items-center justify-between select-none flex-shrink-0 gap-4 shadow-sm z-20">
+    <header className="h-16 bg-white/20 backdrop-blur-md border-b border-white/40 px-6 flex items-center justify-between select-none flex-shrink-0 gap-4 shadow-xs z-20">
       {/* Left: Mobile Toggle + Breadcrumb & Title */}
       <div className="flex items-center gap-3.5 flex-shrink-0">
         {onMenuClick && (

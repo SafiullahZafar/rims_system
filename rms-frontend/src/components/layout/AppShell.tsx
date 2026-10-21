@@ -43,8 +43,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, headerTitle, heade
       {/* Dynamic 3-Module Glass Wallpaper System */}
       <GlassBackground />
 
-      {/* Floating Glass Sidebar Container (Desktop & Tablet) */}
-      <div className="hidden md:block flex-shrink-0 h-full p-3 z-30">
+      {/* Unified Edge-to-Edge Glass Sidebar Container (Desktop & Tablet) */}
+      <div className="hidden md:block flex-shrink-0 h-full z-30">
         <Sidebar collapsed={sidebarCollapsed} onToggle={toggleSidebar} />
       </div>
 

@@ -63,8 +63,8 @@ export const GlassBackground: React.FC = () => {
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.management})` }}
       />
 
-      {/* Crisp, unblurred background image layer */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/15 pointer-events-none" />
+      {/* Ultra-clear vivid background wallpaper - zero dimming */}
+      <div className="absolute inset-0 pointer-events-none" />
     </div>
   );
 };
