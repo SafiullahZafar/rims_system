@@ -9,22 +9,205 @@ import { useAppStore } from '../../store/useAppStore';
 import { api } from '../../services/api';
 import { Supply, SupplyLog } from '../../types';
 
-const inputBase = 'w-full bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl px-4 py-2.5 text-sm text-[#1F221D] placeholder-[#555754]/50 focus:outline-none focus:border-[#FF7A10]/50 focus:bg-white transition-all';
-const labelCls = 'text-xs font-semibold text-[#555754] uppercase tracking-wider mb-1 block';
+// ── Design tokens ──────────────────────────────────────────────────────────
+
+const glassCard: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  borderRadius: 20,
+};
+
+const darkPanel: React.CSSProperties = {
+  background: 'rgba(0,0,0,0.35)',
+  border: '1px solid rgba(255,255,255,0.08)',
+  borderRadius: 14,
+};
+
+const inputStyle: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.15)',
+  borderRadius: 10,
+  color: '#fff',
+  padding: '10px 14px',
+  fontSize: 13,
+  fontWeight: 500,
+  width: '100%',
+  outline: 'none',
+  boxSizing: 'border-box',
+};
+
+const inputFocus: React.CSSProperties = {
+  borderColor: 'rgba(255,122,16,0.75)',
+  background: 'rgba(255,255,255,0.12)',
+};
+
+const selectStyle: React.CSSProperties = {
+  ...inputStyle,
+  appearance: 'none',
+  paddingRight: 36,
+  cursor: 'pointer',
+};
+
+const orangeBtn: React.CSSProperties = {
+  background: 'linear-gradient(135deg,#FF7A10,#E86000)',
+  color: '#fff',
+  boxShadow: '0 4px 16px rgba(255,122,16,0.35)',
+  borderRadius: 12,
+  border: 'none',
+  fontWeight: 600,
+  fontSize: 13,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  padding: '11px 20px',
+  width: '100%',
+};
+
+const ghostBtn: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.14)',
+  color: 'rgba(255,255,255,0.65)',
+  borderRadius: 12,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '8px 14px',
+};
+
+const orangeAction: React.CSSProperties = {
+  background: 'rgba(255,122,16,0.15)',
+  border: '1px solid rgba(255,122,16,0.28)',
+  color: '#FF7A10',
+  borderRadius: 10,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  padding: '7px 0',
+  flex: 1,
+};
+
+const redAction: React.CSSProperties = {
+  background: 'rgba(198,40,40,0.14)',
+  border: '1px solid rgba(198,40,40,0.25)',
+  color: '#EF9A9A',
+  borderRadius: 10,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  padding: '7px 0',
+  flex: 1,
+};
+
+const blueAction: React.CSSProperties = {
+  background: 'rgba(21,101,192,0.15)',
+  border: '1px solid rgba(21,101,192,0.28)',
+  color: '#90CAF9',
+  borderRadius: 10,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  padding: '7px 0',
+  flex: 1,
+};
+
+const labelStyle: React.CSSProperties = {
+  fontSize: 10,
+  fontWeight: 700,
+  color: 'rgba(255,255,255,0.45)',
+  textTransform: 'uppercase',
+  letterSpacing: '0.07em',
+  marginBottom: 5,
+  display: 'block',
+};
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 const SUPPLY_CATEGORIES = ['General', 'Food', 'Beverage', 'Cleaning', 'Packaging', 'Other'];
 const UNITS = ['pcs', 'kg', 'g', 'litre', 'ml', 'box', 'bag', 'bottle', 'can', 'dozen'];
 
-const catColor = (cat: string) => {
+// ── catColor returns inline style object ───────────────────────────────────
+
+const catStyle = (cat: string): React.CSSProperties => {
   switch (cat) {
-    case 'Food':      return 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/20';
-    case 'Beverage':  return 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/20';
-    case 'Cleaning':  return 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/20';
-    case 'Packaging': return 'bg-[#6A1E55]/10 text-[#6A1E55] border-[#6A1E55]/20';
-    case 'Other':     return 'bg-[#555754]/10 text-[#555754] border-[#1F221D]/10';
-    default:          return 'bg-[#ECEAE7] text-[#555754] border-[#1F221D]/10';
+    case 'Food':
+      return { background: 'rgba(46,125,50,0.22)', color: '#81C784', border: '1px solid rgba(46,125,50,0.35)', borderRadius: 999, padding: '2px 10px', fontSize: 10, fontWeight: 700 };
+    case 'Beverage':
+      return { background: 'rgba(21,101,192,0.22)', color: '#90CAF9', border: '1px solid rgba(21,101,192,0.35)', borderRadius: 999, padding: '2px 10px', fontSize: 10, fontWeight: 700 };
+    case 'Cleaning':
+      return { background: 'rgba(198,40,40,0.20)', color: '#EF9A9A', border: '1px solid rgba(198,40,40,0.30)', borderRadius: 999, padding: '2px 10px', fontSize: 10, fontWeight: 700 };
+    case 'Packaging':
+      return { background: 'rgba(106,30,85,0.22)', color: '#CE93D8', border: '1px solid rgba(106,30,85,0.35)', borderRadius: 999, padding: '2px 10px', fontSize: 10, fontWeight: 700 };
+    default:
+      return { background: 'rgba(255,255,255,0.10)', color: 'rgba(255,255,255,0.60)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 999, padding: '2px 10px', fontSize: 10, fontWeight: 700 };
   }
+};
+
+// ── Focusable field helpers ────────────────────────────────────────────────
+
+interface FocusInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+
+const FocusInput: React.FC<FocusInputProps> = ({ style, ...props }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <input
+      {...props}
+      style={{ ...inputStyle, ...(focused ? inputFocus : {}), ...style }}
+      onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
+    />
+  );
+};
+
+interface FocusSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {}
+
+const FocusSelect: React.FC<FocusSelectProps> = ({ children, style, ...props }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <div style={{ position: 'relative' }}>
+      <select
+        {...props}
+        style={{ ...selectStyle, ...(focused ? inputFocus : {}), ...style }}
+        onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
+        onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
+      >
+        {children}
+      </select>
+      <ChevronDown size={13} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.40)', pointerEvents: 'none' }} />
+    </div>
+  );
+};
+
+interface FocusTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+
+const FocusTextarea: React.FC<FocusTextareaProps> = ({ style, ...props }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <textarea
+      {...props}
+      style={{ ...inputStyle, resize: 'none', ...(focused ? inputFocus : {}), ...style }}
+      onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
+    />
+  );
 };
 
 // ── Supply Form Panel ──────────────────────────────────────────────────────
@@ -87,62 +270,106 @@ const SupplyFormPanel: React.FC<SupplyFormPanelProps> = ({ editSupply, onClose, 
   };
 
   return (
-    <div className="w-full lg:w-80 xl:w-96 flex-shrink-0">
-      <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
-            {editSupply ? <Pencil className="w-4 h-4 text-[#FF7A10]" /> : <Plus className="w-4 h-4 text-[#FF7A10]" />}
-            <h2 className="text-sm font-semibold text-[#1F221D] uppercase tracking-wider">
+    <div style={{ width: '100%', maxWidth: 360, flexShrink: 0 }}>
+      <div style={{ ...glassCard, padding: 24 }}>
+        {/* Panel header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {editSupply ? <Pencil size={14} color="#FF7A10" /> : <Plus size={14} color="#FF7A10" />}
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               {editSupply ? 'Edit Supply' : 'Add Supply'}
-            </h2>
+            </span>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-[#555754] hover:bg-[#ECEAE7]"><X className="w-4 h-4" /></button>
+          <button onClick={onClose} style={{ ...ghostBtn, padding: '6px 8px', borderRadius: 8 }}>
+            <X size={14} />
+          </button>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <div><label className={labelCls}>Name *</label>
-            <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Cooking Oil" className={inputBase} disabled={isSubmitting} /></div>
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className={labelCls}>Unit *</label>
-              <div className="relative">
-                <select name="unit" value={form.unit} onChange={handleChange} className={`${inputBase} appearance-none pr-7`} disabled={isSubmitting}>
-                  {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
-              </div>
+
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {/* Name */}
+          <div>
+            <label style={labelStyle}>Name *</label>
+            <FocusInput type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Cooking Oil" disabled={isSubmitting} />
+          </div>
+
+          {/* Unit + Category */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div>
+              <label style={labelStyle}>Unit *</label>
+              <FocusSelect name="unit" value={form.unit} onChange={handleChange} disabled={isSubmitting}>
+                {UNITS.map(u => <option key={u} value={u} style={{ background: '#1a1a1a' }}>{u}</option>)}
+              </FocusSelect>
             </div>
-            <div><label className={labelCls}>Category *</label>
-              <div className="relative">
-                <select name="category" value={form.category} onChange={handleChange} className={`${inputBase} appearance-none pr-7`} disabled={isSubmitting}>
-                  {SUPPLY_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
-              </div>
+            <div>
+              <label style={labelStyle}>Category *</label>
+              <FocusSelect name="category" value={form.category} onChange={handleChange} disabled={isSubmitting}>
+                {SUPPLY_CATEGORIES.map(c => <option key={c} value={c} style={{ background: '#1a1a1a' }}>{c}</option>)}
+              </FocusSelect>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className={labelCls}>Qty in Stock</label>
-              <input type="number" name="quantity" value={form.quantity} onChange={handleChange} min="0" step="0.01" className={inputBase} disabled={isSubmitting} /></div>
-            <div><label className={labelCls}>Min Qty (alert)</label>
-              <input type="number" name="min_quantity" value={form.min_quantity} onChange={handleChange} min="0" step="0.01" className={inputBase} disabled={isSubmitting} /></div>
+
+          {/* Qty + Min Qty */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div>
+              <label style={labelStyle}>Qty in Stock</label>
+              <FocusInput type="number" name="quantity" value={form.quantity} onChange={handleChange} min="0" step="0.01" disabled={isSubmitting} />
+            </div>
+            <div>
+              <label style={labelStyle}>Min Qty (alert)</label>
+              <FocusInput type="number" name="min_quantity" value={form.min_quantity} onChange={handleChange} min="0" step="0.01" disabled={isSubmitting} />
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className={labelCls}>Unit Cost (PKR)</label>
-              <input type="number" name="unit_cost" value={form.unit_cost} onChange={handleChange} min="0" step="0.01" placeholder="0.00" className={inputBase} disabled={isSubmitting} /></div>
-            <div><label className={labelCls}>Supplier</label>
-              <input type="text" name="supplier" value={form.supplier} onChange={handleChange} placeholder="Supplier name" className={inputBase} disabled={isSubmitting} /></div>
+
+          {/* Unit Cost + Supplier */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div>
+              <label style={labelStyle}>Unit Cost (PKR)</label>
+              <FocusInput type="number" name="unit_cost" value={form.unit_cost} onChange={handleChange} min="0" step="0.01" placeholder="0.00" disabled={isSubmitting} />
+            </div>
+            <div>
+              <label style={labelStyle}>Supplier</label>
+              <FocusInput type="text" name="supplier" value={form.supplier} onChange={handleChange} placeholder="Supplier name" disabled={isSubmitting} />
+            </div>
           </div>
-          <div><label className={labelCls}>Notes</label>
-            <textarea name="notes" value={form.notes} onChange={handleChange} rows={2} className={`${inputBase} resize-none`} disabled={isSubmitting} /></div>
-          <div className="flex items-center justify-between py-1">
-            <span className="text-sm text-[#1F221D]">Active</span>
-            <button type="button" onClick={() => setForm(p => ({ ...p, is_active: !p.is_active }))}
-              className={`relative w-10 h-5 rounded-full transition-colors ${form.is_active ? 'bg-[#FF7A10]' : 'bg-[#1F221D]/20'}`}>
-              <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform ${form.is_active ? 'translate-x-5' : ''}`} />
+
+          {/* Notes */}
+          <div>
+            <label style={labelStyle}>Notes</label>
+            <FocusTextarea name="notes" value={form.notes} onChange={handleChange} rows={2} disabled={isSubmitting} />
+          </div>
+
+          {/* Active toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 0' }}>
+            <span style={{ fontSize: 13, color: '#fff' }}>Active</span>
+            <button
+              type="button"
+              onClick={() => setForm(p => ({ ...p, is_active: !p.is_active }))}
+              style={{
+                position: 'relative', width: 40, height: 22, borderRadius: 999,
+                background: form.is_active ? '#FF7A10' : 'rgba(255,255,255,0.15)',
+                border: 'none', cursor: 'pointer', transition: 'background 0.2s',
+              }}
+            >
+              <span style={{
+                position: 'absolute', top: 3, left: 3, width: 16, height: 16,
+                background: '#fff', borderRadius: '50%', transition: 'transform 0.2s',
+                transform: form.is_active ? 'translateX(18px)' : 'translateX(0)',
+              }} />
             </button>
           </div>
-          <button type="submit" disabled={isSubmitting}
-            className="mt-1 w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold bg-[#FF7A10] text-white hover:bg-[#E86000] active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
-            {isSubmitting ? <><RefreshCw className="w-4 h-4 animate-spin" /> Saving…</> : editSupply ? <><Pencil className="w-4 h-4" /> Save Changes</> : <><Plus className="w-4 h-4" /> Add Supply</>}
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            style={{ ...orangeBtn, marginTop: 4, opacity: isSubmitting ? 0.5 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+          >
+            {isSubmitting
+              ? <><RefreshCw size={14} style={{ animation: 'spin 1s linear infinite' }} /> Saving…</>
+              : editSupply
+                ? <><Pencil size={14} /> Save Changes</>
+                : <><Plus size={14} /> Add Supply</>
+            }
           </button>
         </form>
       </div>
@@ -169,6 +396,7 @@ const LogModal: React.FC<LogModalProps> = ({ supply, onClose, onUpdated }) => {
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [hoveredLogId, setHoveredLogId] = useState<number | null>(null);
 
   const loadLogs = useCallback(async () => {
     setIsLoading(true);
@@ -208,84 +436,201 @@ const LogModal: React.FC<LogModalProps> = ({ supply, onClose, onUpdated }) => {
     finally { setDeletingId(null); }
   };
 
-  const typeColor = (t: string) =>
-    t === 'purchase' ? 'text-[#2E7D32] bg-[#2E7D32]/10 border-[#2E7D32]/20' :
-    t === 'usage'    ? 'text-[#C62828] bg-[#C62828]/10 border-[#C62828]/20' :
-                       'text-[#1565C0] bg-[#1565C0]/10 border-[#1565C0]/20';
+  const typeIconStyle = (t: string): React.CSSProperties => {
+    if (t === 'purchase') return { background: 'rgba(46,125,50,0.22)', border: '1px solid rgba(46,125,50,0.35)', color: '#81C784', width: 32, height: 32, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 };
+    if (t === 'usage')    return { background: 'rgba(198,40,40,0.20)', border: '1px solid rgba(198,40,40,0.30)', color: '#EF9A9A', width: 32, height: 32, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 };
+    return { background: 'rgba(21,101,192,0.22)', border: '1px solid rgba(21,101,192,0.35)', color: '#90CAF9', width: 32, height: 32, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 };
+  };
+
+  const typeBadgeStyle = (t: string): React.CSSProperties => {
+    if (t === 'purchase') return { background: 'rgba(46,125,50,0.22)', color: '#81C784', border: '1px solid rgba(46,125,50,0.35)', borderRadius: 6, padding: '1px 7px', fontSize: 10, fontWeight: 700 };
+    if (t === 'usage')    return { background: 'rgba(198,40,40,0.20)', color: '#EF9A9A', border: '1px solid rgba(198,40,40,0.30)', borderRadius: 6, padding: '1px 7px', fontSize: 10, fontWeight: 700 };
+    return { background: 'rgba(21,101,192,0.22)', color: '#90CAF9', border: '1px solid rgba(21,101,192,0.35)', borderRadius: 6, padding: '1px 7px', fontSize: 10, fontWeight: 700 };
+  };
+
+  const [typeFocused, setTypeFocused] = useState(false);
+  const [qtyFocused, setQtyFocused] = useState(false);
+  const [costFocused, setCostFocused] = useState(false);
+  const [dateFocused, setDateFocused] = useState(false);
+
+  const smallInputBase: React.CSSProperties = {
+    background: 'rgba(255,255,255,0.08)',
+    border: '1px solid rgba(255,255,255,0.15)',
+    borderRadius: 8,
+    color: '#fff',
+    padding: '7px 10px',
+    fontSize: 12,
+    fontWeight: 500,
+    outline: 'none',
+    boxSizing: 'border-box',
+  };
 
   return (
-    <div className="fixed inset-0 bg-[#1F221D]/30 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white border border-[#1F221D]/10 rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-card" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1F221D]/10 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-[#FF7A10]" />
-            <h3 className="text-sm font-semibold text-[#1F221D]">{supply.name} — Logs</h3>
+    <div
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.60)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 16 }}
+      onClick={onClose}
+    >
+      <div
+        style={{ ...glassCard, width: '100%', maxWidth: 580, maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.60)' }}
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Modal header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,0.08)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <History size={15} color="#FF7A10" />
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#fff' }}>{supply.name} — Logs</span>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-[#555754] hover:bg-[#ECEAE7]"><X className="w-4 h-4" /></button>
+          <button onClick={onClose} style={{ ...ghostBtn, padding: '5px 7px', borderRadius: 8 }}>
+            <X size={14} />
+          </button>
         </div>
 
         {/* Add log form */}
-        <form onSubmit={handleAddLog} className="px-5 py-4 border-b border-[#1F221D]/10 flex-shrink-0 bg-[#F4F2F0]">
-          <p className="text-xs font-semibold text-[#555754] uppercase tracking-wider mb-3">Add Transaction</p>
-          <div className="flex flex-wrap gap-2 items-end">
+        <form onSubmit={handleAddLog} style={{ ...darkPanel, margin: '12px 16px 0', padding: '14px 16px', flexShrink: 0 }}>
+          <p style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 12 }}>Add Transaction</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-end' }}>
             <div>
-              <label className={labelCls}>Type</label>
-              <div className="relative">
-                <select value={type} onChange={e => setType(e.target.value as typeof type)}
-                  className="bg-white border border-[#1F221D]/10 rounded-xl px-3 py-2 text-xs text-[#1F221D] appearance-none pr-7 focus:outline-none">
-                  <option value="purchase">Purchase (+)</option>
-                  <option value="usage">Usage (-)</option>
-                  <option value="adjustment">Adjustment</option>
+              <label style={{ ...labelStyle, marginBottom: 4 }}>Type</label>
+              <div style={{ position: 'relative' }}>
+                <select
+                  value={type}
+                  onChange={e => setType(e.target.value as typeof type)}
+                  onFocus={() => setTypeFocused(true)}
+                  onBlur={() => setTypeFocused(false)}
+                  style={{ ...smallInputBase, appearance: 'none', paddingRight: 28, cursor: 'pointer', ...(typeFocused ? inputFocus : {}) }}
+                >
+                  <option value="purchase" style={{ background: '#1a1a1a' }}>Purchase (+)</option>
+                  <option value="usage" style={{ background: '#1a1a1a' }}>Usage (-)</option>
+                  <option value="adjustment" style={{ background: '#1a1a1a' }}>Adjustment</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#555754]/50 pointer-events-none" />
+                <ChevronDown size={11} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.40)', pointerEvents: 'none' }} />
               </div>
             </div>
             <div>
-              <label className={labelCls}>Qty ({supply.unit})</label>
-              <input type="number" value={qty} onChange={e => setQty(e.target.value)} placeholder="0" step="0.01"
-                className="bg-white border border-[#1F221D]/10 rounded-xl px-3 py-2 text-xs text-[#1F221D] w-24 focus:outline-none focus:border-[#FF7A10]/50" />
+              <label style={{ ...labelStyle, marginBottom: 4 }}>Qty ({supply.unit})</label>
+              <input
+                type="number"
+                value={qty}
+                onChange={e => setQty(e.target.value)}
+                onFocus={() => setQtyFocused(true)}
+                onBlur={() => setQtyFocused(false)}
+                placeholder="0"
+                step="0.01"
+                style={{ ...smallInputBase, width: 90, ...(qtyFocused ? inputFocus : {}) }}
+              />
             </div>
             <div>
-              <label className={labelCls}>Unit Cost</label>
-              <input type="number" value={unitCost} onChange={e => setUnitCost(e.target.value)} placeholder="PKR" step="0.01"
-                className="bg-white border border-[#1F221D]/10 rounded-xl px-3 py-2 text-xs text-[#1F221D] w-28 focus:outline-none focus:border-[#FF7A10]/50" />
+              <label style={{ ...labelStyle, marginBottom: 4 }}>Unit Cost</label>
+              <input
+                type="number"
+                value={unitCost}
+                onChange={e => setUnitCost(e.target.value)}
+                onFocus={() => setCostFocused(true)}
+                onBlur={() => setCostFocused(false)}
+                placeholder="PKR"
+                step="0.01"
+                style={{ ...smallInputBase, width: 100, ...(costFocused ? inputFocus : {}) }}
+              />
             </div>
             <div>
-              <label className={labelCls}>Date</label>
-              <input type="date" value={date} onChange={e => setDate(e.target.value)}
-                className="bg-white border border-[#1F221D]/10 rounded-xl px-3 py-2 text-xs text-[#1F221D] focus:outline-none focus:border-[#FF7A10]/50" />
+              <label style={{ ...labelStyle, marginBottom: 4 }}>Date</label>
+              <input
+                type="date"
+                value={date}
+                onChange={e => setDate(e.target.value)}
+                onFocus={() => setDateFocused(true)}
+                onBlur={() => setDateFocused(false)}
+                style={{ ...smallInputBase, ...(dateFocused ? inputFocus : {}), colorScheme: 'dark' }}
+              />
             </div>
-            <button type="submit" disabled={isSubmitting}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#FF7A10] text-white hover:bg-[#E86000] transition-all disabled:opacity-40">
-              {isSubmitting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              style={{
+                ...ghostBtn,
+                background: 'linear-gradient(135deg,#FF7A10,#E86000)',
+                color: '#fff',
+                border: 'none',
+                boxShadow: '0 2px 10px rgba(255,122,16,0.30)',
+                padding: '7px 16px',
+                borderRadius: 8,
+                fontSize: 12,
+                opacity: isSubmitting ? 0.5 : 1,
+                cursor: isSubmitting ? 'not-allowed' : 'pointer',
+              }}
+            >
+              {isSubmitting ? <RefreshCw size={12} style={{ animation: 'spin 1s linear infinite' }} /> : <Plus size={12} />}
               Add
             </button>
           </div>
         </form>
 
         {/* Logs list */}
-        <div className="flex-1 overflow-y-auto px-5 py-3">
-          {isLoading && <div className="flex justify-center py-6"><RefreshCw className="w-5 h-5 text-[#555754]/40 animate-spin" /></div>}
-          {!isLoading && logs.length === 0 && <p className="text-sm text-center text-[#555754]/50 py-6">No transactions yet.</p>}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '12px 16px 16px' }}>
+          {isLoading && (
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '24px 0' }}>
+              <RefreshCw size={20} style={{ color: 'rgba(255,255,255,0.25)', animation: 'spin 1s linear infinite' }} />
+            </div>
+          )}
+          {!isLoading && logs.length === 0 && (
+            <p style={{ fontSize: 13, textAlign: 'center', color: 'rgba(255,255,255,0.35)', padding: '24px 0' }}>No transactions yet.</p>
+          )}
           {logs.map(log => (
-            <div key={log.id} className="flex items-center gap-3 py-2.5 border-b border-[#1F221D]/6 last:border-0">
-              <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${typeColor(log.type)}`}>
-                {log.type === 'purchase' ? <ArrowDownCircle className="w-3.5 h-3.5" /> : log.type === 'usage' ? <ArrowUpCircle className="w-3.5 h-3.5" /> : <SlidersHorizontal className="w-3.5 h-3.5" />}
+            <div
+              key={log.id}
+              onMouseEnter={() => setHoveredLogId(log.id)}
+              onMouseLeave={() => setHoveredLogId(null)}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 12, padding: '10px 8px',
+                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                borderRadius: 8,
+                background: hoveredLogId === log.id ? 'rgba(255,255,255,0.05)' : 'transparent',
+                transition: 'background 0.15s',
+              }}
+            >
+              <div style={typeIconStyle(log.type)}>
+                {log.type === 'purchase'
+                  ? <ArrowDownCircle size={14} />
+                  : log.type === 'usage'
+                    ? <ArrowUpCircle size={14} />
+                    : <SlidersHorizontal size={14} />
+                }
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border capitalize ${typeColor(log.type)}`}>{log.type}</span>
-                  <span className="text-sm font-semibold text-[#1F221D]">{log.quantity > 0 ? '+' : ''}{log.quantity} {supply.unit}</span>
-                  {log.unit_cost != null && <span className="text-xs text-[#555754]">@ PKR {log.unit_cost}</span>}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={typeBadgeStyle(log.type)}>{log.type}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: '#fff' }}>
+                    {log.quantity > 0 ? '+' : ''}{log.quantity} {supply.unit}
+                  </span>
+                  {log.unit_cost != null && (
+                    <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.50)' }}>@ PKR {log.unit_cost}</span>
+                  )}
                 </div>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-xs text-[#555754]">{log.date}</span>
-                  {log.notes && <span className="text-xs text-[#555754]/60 truncate">{log.notes}</span>}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 3 }}>
+                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)' }}>{log.date}</span>
+                  {log.notes && (
+                    <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.30)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.notes}</span>
+                  )}
                 </div>
               </div>
-              <button onClick={() => handleDeleteLog(log)} disabled={deletingId === log.id}
-                className="p-1.5 rounded-lg text-[#C62828]/60 hover:text-[#C62828] hover:bg-[#C62828]/10 transition-all disabled:opacity-30">
-                {deletingId === log.id ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              <button
+                onClick={() => handleDeleteLog(log)}
+                disabled={deletingId === log.id}
+                style={{
+                  background: 'rgba(198,40,40,0.14)',
+                  border: '1px solid rgba(198,40,40,0.25)',
+                  color: '#EF9A9A',
+                  borderRadius: 8,
+                  cursor: deletingId === log.id ? 'not-allowed' : 'pointer',
+                  padding: '5px 7px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  opacity: deletingId === log.id ? 0.4 : 1,
+                }}
+              >
+                {deletingId === log.id
+                  ? <RefreshCw size={13} style={{ animation: 'spin 1s linear infinite' }} />
+                  : <Trash2 size={13} />
+                }
               </button>
             </div>
           ))}
@@ -305,64 +650,103 @@ interface SupplyCardProps {
   isDeleting: boolean;
 }
 
-const SupplyCard: React.FC<SupplyCardProps> = ({ supply, onEdit, onDelete, onLogs, isDeleting }) => (
-  <div className={`bg-white border rounded-2xl p-4 flex flex-col gap-3 transition-all hover:bg-[#F4F2F0] ${supply.low_stock ? 'border-[#C62828]/30' : 'border-[#1F221D]/10'}`}>
-    <div className="flex items-start justify-between gap-2">
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-sm font-semibold text-[#1F221D] truncate">{supply.name}</p>
-          {supply.low_stock && (
-            <span className="flex items-center gap-1 text-[10px] font-semibold text-[#C62828] bg-[#C62828]/10 border border-[#C62828]/20 px-1.5 py-0.5 rounded-full flex-shrink-0">
-              <AlertTriangle className="w-2.5 h-2.5" /> Low Stock
-            </span>
+const SupplyCard: React.FC<SupplyCardProps> = ({ supply, onEdit, onDelete, onLogs, isDeleting }) => {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        ...glassCard,
+        padding: 18,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 14,
+        transition: 'background 0.2s',
+        background: hovered ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.08)',
+        ...(supply.low_stock ? { borderColor: 'rgba(198,40,40,0.40)' } : {}),
+      }}
+    >
+      {/* Top row: name, low-stock badge, active badge */}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <p style={{ fontSize: 14, fontWeight: 600, color: '#fff', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {supply.name}
+            </p>
+            {supply.low_stock && (
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+                background: 'rgba(198,40,40,0.20)', color: '#EF9A9A',
+                border: '1px solid rgba(198,40,40,0.35)',
+                borderRadius: 999, padding: '2px 8px', fontSize: 10, fontWeight: 700, flexShrink: 0,
+              }}>
+                <AlertTriangle size={10} /> Low Stock
+              </span>
+            )}
+          </div>
+          <span style={{ ...catStyle(supply.category), display: 'inline-block', marginTop: 6 }}>{supply.category}</span>
+        </div>
+        <span style={{
+          fontSize: 10, fontWeight: 700, padding: '3px 10px', borderRadius: 999, flexShrink: 0,
+          ...(supply.is_active
+            ? { background: 'rgba(46,125,50,0.20)', color: '#81C784', border: '1px solid rgba(46,125,50,0.30)' }
+            : { background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.12)' }
+          ),
+        }}>
+          {supply.is_active ? 'Active' : 'Inactive'}
+        </span>
+      </div>
+
+      {/* Qty / Min-level boxes */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{ ...darkPanel, padding: '10px 12px' }}>
+          <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>In Stock</p>
+          <p style={{ fontSize: 17, fontWeight: 600, margin: '3px 0 0', color: supply.low_stock ? '#EF9A9A' : '#fff' }}>
+            {supply.quantity} <span style={{ fontSize: 11, fontWeight: 400, color: 'rgba(255,255,255,0.50)' }}>{supply.unit}</span>
+          </p>
+        </div>
+        <div style={{ ...darkPanel, padding: '10px 12px' }}>
+          <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Min Level</p>
+          <p style={{ fontSize: 17, fontWeight: 600, margin: '3px 0 0', color: 'rgba(255,255,255,0.65)' }}>
+            {supply.min_quantity} <span style={{ fontSize: 11, fontWeight: 400 }}>{supply.unit}</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Cost / Supplier */}
+      {(supply.unit_cost != null || supply.supplier) && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {supply.unit_cost != null && (
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.50)' }}>PKR {supply.unit_cost} / {supply.unit}</span>
+          )}
+          {supply.supplier && (
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.50)' }}>Supplier: {supply.supplier}</span>
           )}
         </div>
-        <span className={`inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${catColor(supply.category)}`}>{supply.category}</span>
-      </div>
-      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0 ${supply.is_active ? 'bg-[#2E7D32]/10 text-[#2E7D32]' : 'bg-[#555754]/10 text-[#555754]'}`}>
-        {supply.is_active ? 'Active' : 'Inactive'}
-      </span>
-    </div>
+      )}
 
-    <div className="grid grid-cols-2 gap-2">
-      <div className="bg-[#F4F2F0] rounded-xl px-3 py-2">
-        <p className="text-[10px] text-[#555754] uppercase tracking-wider">In Stock</p>
-        <p className={`text-base font-semibold mt-0.5 ${supply.low_stock ? 'text-[#C62828]' : 'text-[#1F221D]'}`}>
-          {supply.quantity} <span className="text-xs font-normal text-[#555754]">{supply.unit}</span>
-        </p>
-      </div>
-      <div className="bg-[#F4F2F0] rounded-xl px-3 py-2">
-        <p className="text-[10px] text-[#555754] uppercase tracking-wider">Min Level</p>
-        <p className="text-base font-semibold mt-0.5 text-[#555754]">
-          {supply.min_quantity} <span className="text-xs font-normal">{supply.unit}</span>
-        </p>
+      {/* Action buttons */}
+      <div style={{ display: 'flex', gap: 7, marginTop: 'auto' }}>
+        <button onClick={() => onLogs(supply)} style={blueAction}>
+          <History size={13} /> Logs
+        </button>
+        <button onClick={() => onEdit(supply)} style={orangeAction}>
+          <Pencil size={13} /> Edit
+        </button>
+        <button
+          onClick={() => onDelete(supply)}
+          disabled={isDeleting}
+          style={{ ...redAction, opacity: isDeleting ? 0.4 : 1, cursor: isDeleting ? 'not-allowed' : 'pointer' }}
+        >
+          {isDeleting ? <RefreshCw size={13} style={{ animation: 'spin 1s linear infinite' }} /> : <Trash2 size={13} />}
+          Delete
+        </button>
       </div>
     </div>
-
-    {(supply.unit_cost != null || supply.supplier) && (
-      <div className="flex flex-col gap-1 text-xs text-[#555754]">
-        {supply.unit_cost != null && <span>PKR {supply.unit_cost} / {supply.unit}</span>}
-        {supply.supplier && <span>Supplier: {supply.supplier}</span>}
-      </div>
-    )}
-
-    <div className="flex gap-1.5 mt-auto">
-      <button onClick={() => onLogs(supply)}
-        className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl text-xs font-semibold text-[#1565C0] border border-[#1565C0]/20 bg-[#1565C0]/08 hover:bg-[#1565C0]/15 transition-all">
-        <History className="w-3.5 h-3.5" /> Logs
-      </button>
-      <button onClick={() => onEdit(supply)}
-        className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl text-xs font-semibold text-[#FF7A10] border border-[#FF7A10]/20 bg-[#FF7A10]/08 hover:bg-[#FF7A10]/15 transition-all">
-        <Pencil className="w-3.5 h-3.5" /> Edit
-      </button>
-      <button onClick={() => onDelete(supply)} disabled={isDeleting}
-        className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl text-xs font-semibold text-[#C62828] border border-[#C62828]/20 bg-[#C62828]/08 hover:bg-[#C62828]/15 transition-all disabled:opacity-40">
-        {isDeleting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-        Delete
-      </button>
-    </div>
-  </div>
-);
+  );
+};
 
 // ── Main Screen ────────────────────────────────────────────────────────────
 
@@ -376,6 +760,7 @@ export const SuppliesScreen: React.FC = () => {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [filterCat, setFilterCat] = useState('');
   const [filterLowStock, setFilterLowStock] = useState(false);
+  const [catFilterFocused, setCatFilterFocused] = useState(false);
 
   const loadSupplies = useCallback(async () => {
     setIsLoading(true);
@@ -390,8 +775,11 @@ export const SuppliesScreen: React.FC = () => {
 
   const handleDelete = async (supply: Supply) => {
     setDeletingId(supply.id);
-    try { await api.deleteSupply(supply.id); setSupplies(prev => prev.filter(s => s.id !== supply.id)); addNotification(`"${supply.name}" deleted.`, 'info'); }
-    catch (err) { addNotification(err instanceof Error ? err.message : 'Failed.', 'error'); }
+    try {
+      await api.deleteSupply(supply.id);
+      setSupplies(prev => prev.filter(s => s.id !== supply.id));
+      addNotification(`"${supply.name}" deleted.`, 'info');
+    } catch (err) { addNotification(err instanceof Error ? err.message : 'Failed.', 'error'); }
     finally { setDeletingId(null); }
   };
 
@@ -410,75 +798,126 @@ export const SuppliesScreen: React.FC = () => {
   const lowStockCount = supplies.filter(s => s.low_stock).length;
 
   return (
-    <PageWrapper className="h-full overflow-y-auto bg-[#F4F2F0]">
-      <div className="max-w-[1400px] mx-auto px-6 py-6 pb-24 md:pb-8 flex flex-col gap-6">
+    <PageWrapper className="h-full overflow-y-auto bg-transparent">
+      <div style={{ maxWidth: 1400, margin: '0 auto', padding: '24px 24px 96px', display: 'flex', flexDirection: 'column', gap: 24 }}>
 
         {/* Header */}
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FF7A10]/10 border border-[#FF7A10]/20 flex items-center justify-center">
-              <Package className="w-5 h-5 text-[#FF7A10]" />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{
+              width: 40, height: 40, borderRadius: 12,
+              background: 'rgba(255,122,16,0.15)',
+              border: '1px solid rgba(255,122,16,0.28)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              <Package size={20} color="#FF7A10" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-[#1F221D]">Supplies</h1>
-              <p className="text-xs text-[#555754]">{supplies.length} items{lowStockCount > 0 ? ` · ${lowStockCount} low stock` : ''}</p>
+              <h1 style={{ fontSize: 18, fontWeight: 600, color: '#fff', margin: 0, letterSpacing: '-0.01em' }}>Supplies</h1>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', margin: '2px 0 0' }}>
+                {supplies.length} items{lowStockCount > 0 ? ` · ${lowStockCount} low stock` : ''}
+              </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {/* Low stock toggle */}
             {lowStockCount > 0 && (
-              <button onClick={() => setFilterLowStock(v => !v)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${filterLowStock ? 'bg-[#C62828] text-white border-[#C62828]' : 'bg-white text-[#C62828] border-[#C62828]/20 hover:bg-[#C62828]/08'}`}>
-                <AlertTriangle className="w-3.5 h-3.5" /> Low Stock ({lowStockCount})
+              <button
+                onClick={() => setFilterLowStock(v => !v)}
+                style={filterLowStock
+                  ? { background: 'rgba(198,40,40,0.35)', border: '1px solid rgba(198,40,40,0.55)', color: '#EF9A9A', borderRadius: 10, fontWeight: 600, fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px' }
+                  : { background: 'rgba(198,40,40,0.14)', border: '1px solid rgba(198,40,40,0.25)', color: '#EF9A9A', borderRadius: 10, fontWeight: 600, fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px' }
+                }
+              >
+                <AlertTriangle size={13} /> Low Stock ({lowStockCount})
               </button>
             )}
-            <div className="relative">
-              <select value={filterCat} onChange={e => setFilterCat(e.target.value)}
-                className="bg-white border border-[#1F221D]/10 rounded-xl px-3 py-2 text-xs text-[#1F221D] appearance-none pr-7 focus:outline-none">
-                <option value="">All Categories</option>
-                {SUPPLY_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+
+            {/* Category filter */}
+            <div style={{ position: 'relative' }}>
+              <select
+                value={filterCat}
+                onChange={e => setFilterCat(e.target.value)}
+                onFocus={() => setCatFilterFocused(true)}
+                onBlur={() => setCatFilterFocused(false)}
+                style={{
+                  background: 'rgba(255,255,255,0.08)',
+                  border: `1px solid ${catFilterFocused ? 'rgba(255,122,16,0.75)' : 'rgba(255,255,255,0.14)'}`,
+                  borderRadius: 10, color: '#fff', padding: '8px 36px 8px 12px',
+                  fontSize: 12, fontWeight: 500, appearance: 'none', cursor: 'pointer', outline: 'none',
+                }}
+              >
+                <option value="" style={{ background: '#1a1a1a' }}>All Categories</option>
+                {SUPPLY_CATEGORIES.map(c => <option key={c} value={c} style={{ background: '#1a1a1a' }}>{c}</option>)}
               </select>
-              <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
+              <ChevronDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.40)', pointerEvents: 'none' }} />
             </div>
-            <button onClick={loadSupplies} disabled={isLoading}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[#555754] bg-white border border-[#1F221D]/10 hover:bg-[#ECEAE7] transition-all disabled:opacity-50">
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+
+            {/* Refresh */}
+            <button
+              onClick={loadSupplies}
+              disabled={isLoading}
+              style={{ ...ghostBtn, opacity: isLoading ? 0.5 : 1, cursor: isLoading ? 'not-allowed' : 'pointer', padding: '8px 12px' }}
+            >
+              <RefreshCw size={13} style={isLoading ? { animation: 'spin 1s linear infinite' } : {}} />
             </button>
-            <button onClick={() => { setEditSupply(null); setShowPanel(true); }}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#FF7A10] text-white hover:bg-[#E86000] transition-all">
-              <Plus className="w-4 h-4" /> Add Supply
+
+            {/* Add Supply */}
+            <button
+              onClick={() => { setEditSupply(null); setShowPanel(true); }}
+              style={{ ...orangeBtn, width: 'auto', padding: '8px 18px' }}
+            >
+              <Plus size={15} /> Add Supply
             </button>
           </div>
         </div>
 
         {/* Layout */}
-        <div className="flex flex-col lg:flex-row gap-5 items-start">
+        <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }} className="flex-col lg:flex-row">
           {showPanel && (
-            <SupplyFormPanel editSupply={editSupply} onClose={() => { setShowPanel(false); setEditSupply(null); }} onSaved={s => { handleSaved(s); setShowPanel(false); setEditSupply(null); }} />
+            <SupplyFormPanel
+              editSupply={editSupply}
+              onClose={() => { setShowPanel(false); setEditSupply(null); }}
+              onSaved={s => { handleSaved(s); setShowPanel(false); setEditSupply(null); }}
+            />
           )}
-          <div className="flex-1 min-w-0">
+          <div style={{ flex: 1, minWidth: 0, width: '100%' }}>
+            {/* Loading */}
             {isLoading && supplies.length === 0 && (
-              <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center gap-3">
-                <RefreshCw className="w-7 h-7 text-[#555754]/40 animate-spin" />
-                <p className="text-sm text-[#1F221D]/60">Loading supplies…</p>
+              <div style={{ ...glassCard, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+                <RefreshCw size={28} style={{ color: 'rgba(255,255,255,0.25)', animation: 'spin 1s linear infinite' }} />
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.50)', margin: 0 }}>Loading supplies…</p>
               </div>
             )}
+
+            {/* Empty */}
             {!isLoading && supplies.length === 0 && (
-              <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center gap-3 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-[#ECEAE7] flex items-center justify-center mb-1">
-                  <Package className="w-7 h-7 text-[#555754]/40" />
+              <div style={{ ...glassCard, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
+                <div style={{
+                  width: 56, height: 56, borderRadius: 16,
+                  background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.10)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 4,
+                }}>
+                  <Package size={28} color="rgba(255,255,255,0.25)" />
                 </div>
-                <p className="text-sm text-[#1F221D]/60">No supplies found</p>
-                <p className="text-xs text-[#555754]/50">Click "Add Supply" to start tracking inventory.</p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.50)', margin: 0, fontWeight: 500 }}>No supplies found</p>
+                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', margin: 0 }}>Click "Add Supply" to start tracking inventory.</p>
               </div>
             )}
+
+            {/* Grid */}
             {supplies.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
                 {supplies.map(s => (
-                  <SupplyCard key={s.id} supply={s}
+                  <SupplyCard
+                    key={s.id}
+                    supply={s}
                     onEdit={sup => { setEditSupply(sup); setShowPanel(true); }}
                     onDelete={handleDelete}
                     onLogs={setLogsSupply}
-                    isDeleting={deletingId === s.id} />
+                    isDeleting={deletingId === s.id}
+                  />
                 ))}
               </div>
             )}
@@ -486,7 +925,9 @@ export const SuppliesScreen: React.FC = () => {
         </div>
       </div>
 
-      {logsSupply && <LogModal supply={logsSupply} onClose={() => setLogsSupply(null)} onUpdated={handleUpdated} />}
+      {logsSupply && (
+        <LogModal supply={logsSupply} onClose={() => setLogsSupply(null)} onUpdated={handleUpdated} />
+      )}
     </PageWrapper>
   );
 };

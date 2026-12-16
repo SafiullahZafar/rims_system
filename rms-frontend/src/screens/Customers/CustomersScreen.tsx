@@ -17,6 +17,150 @@ import {
 } from 'lucide-react';
 
 // ─────────────────────────────────────────────
+// Shared inline style helpers
+// ─────────────────────────────────────────────
+
+const glassCard: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  borderRadius: 20,
+};
+
+const inputStyle: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.15)',
+  borderRadius: 10,
+  color: '#fff',
+  padding: '10px 14px',
+  fontSize: 13,
+  fontWeight: 500,
+  width: '100%',
+  outline: 'none',
+  boxSizing: 'border-box',
+};
+
+const inputFocusStyle: React.CSSProperties = {
+  borderColor: 'rgba(255,122,16,0.75)',
+  background: 'rgba(255,255,255,0.12)',
+};
+
+const orangeBtn: React.CSSProperties = {
+  background: 'linear-gradient(135deg,#FF7A10,#E86000)',
+  color: '#fff',
+  boxShadow: '0 4px 16px rgba(255,122,16,0.35)',
+  borderRadius: 12,
+  border: 'none',
+  fontWeight: 600,
+  fontSize: 13,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  padding: '11px 20px',
+  width: '100%',
+};
+
+const ghostBtn: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.14)',
+  color: 'rgba(255,255,255,0.65)',
+  borderRadius: 12,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '8px 14px',
+};
+
+const orangeAction: React.CSSProperties = {
+  background: 'rgba(255,122,16,0.15)',
+  border: '1px solid rgba(255,122,16,0.28)',
+  color: '#FF7A10',
+  borderRadius: 10,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  padding: '8px 0',
+  flex: 1,
+};
+
+const redAction: React.CSSProperties = {
+  background: 'rgba(198,40,40,0.14)',
+  border: '1px solid rgba(198,40,40,0.25)',
+  color: '#EF9A9A',
+  borderRadius: 10,
+  fontWeight: 600,
+  fontSize: 12,
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  padding: '8px 0',
+  flex: 1,
+};
+
+const labelStyle: React.CSSProperties = {
+  fontSize: 10,
+  fontWeight: 700,
+  color: 'rgba(255,255,255,0.45)',
+  textTransform: 'uppercase',
+  letterSpacing: '0.07em',
+  marginBottom: 5,
+  display: 'block',
+};
+
+// ─────────────────────────────────────────────
+// Focusable Input helper
+// ─────────────────────────────────────────────
+
+interface FocusInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  iconRight?: React.ReactNode;
+}
+
+const FocusInput: React.FC<FocusInputProps> = ({ iconRight, style, ...props }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <div style={{ position: 'relative' }}>
+      <input
+        {...props}
+        style={{ ...inputStyle, ...(focused ? inputFocusStyle : {}), ...(iconRight ? { paddingRight: 38 } : {}), ...style }}
+        onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
+        onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
+      />
+      {iconRight && (
+        <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.30)', pointerEvents: 'none', display: 'flex' }}>
+          {iconRight}
+        </span>
+      )}
+    </div>
+  );
+};
+
+interface FocusTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+
+const FocusTextarea: React.FC<FocusTextareaProps> = ({ style, ...props }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <textarea
+      {...props}
+      style={{ ...inputStyle, resize: 'none', ...(focused ? inputFocusStyle : {}), ...style }}
+      onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
+    />
+  );
+};
+
+// ─────────────────────────────────────────────
 // Customer Form (slide-in right panel)
 // ─────────────────────────────────────────────
 
@@ -91,95 +235,84 @@ const CustomerFormPanel: React.FC<CustomerFormPanelProps> = ({ editCustomer, onC
     }
   };
 
-  const inputBase =
-    'w-full bg-[#F4F2F0] border border-[#1F221D]/12 rounded-xl px-4 py-3 text-sm text-[#1F221D] placeholder-[#555754]/50 focus:outline-none focus:border-[#FF7A10]/50 focus:bg-white transition-all duration-200';
-
   return (
-    <div className="w-full lg:w-80 xl:w-96 flex-shrink-0">
-      <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-6">
+    <div style={{ width: '100%', maxWidth: 360, flexShrink: 0 }}>
+      <div style={{ ...glassCard, padding: 24 }}>
         {/* Panel header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             {editCustomer ? (
-              <Pencil className="w-4 h-4 text-[#FF7A10]" />
+              <Pencil size={15} color="#FF7A10" />
             ) : (
-              <Plus className="w-4 h-4 text-[#FF7A10]" />
+              <Plus size={15} color="#FF7A10" />
             )}
-            <h2 className="text-sm font-semibold text-[#1F221D] uppercase tracking-wider">
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               {editCustomer ? 'Edit Customer' : 'New Customer'}
-            </h2>
+            </span>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7] transition-all"
+            style={{ ...ghostBtn, padding: '6px 8px', borderRadius: 8 }}
           >
-            <X className="w-4 h-4" />
+            <X size={14} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Name */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-[#555754] uppercase tracking-wider">
-              Name <span className="text-[#C62828]">*</span>
+          <div>
+            <label style={labelStyle}>
+              Name <span style={{ color: '#EF9A9A' }}>*</span>
             </label>
-            <input
+            <FocusInput
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
               placeholder="e.g. Maria Santos"
-              className={inputBase}
               disabled={isSubmitting}
               maxLength={100}
             />
           </div>
 
           {/* Phone */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-[#555754] uppercase tracking-wider">Phone</label>
-            <div className="relative">
-              <input
-                type="tel"
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                placeholder="e.g. +92 312 345 6789"
-                className={`${inputBase} pr-10`}
-                disabled={isSubmitting}
-                maxLength={20}
-              />
-              <Phone className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#555754]/50 pointer-events-none" />
-            </div>
+          <div>
+            <label style={labelStyle}>Phone</label>
+            <FocusInput
+              type="tel"
+              name="phone"
+              value={form.phone}
+              onChange={handleChange}
+              placeholder="e.g. +92 312 345 6789"
+              disabled={isSubmitting}
+              maxLength={20}
+              iconRight={<Phone size={14} />}
+            />
           </div>
 
           {/* Email */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-[#555754] uppercase tracking-wider">Email</label>
-            <div className="relative">
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="e.g. maria@example.com"
-                className={`${inputBase} pr-10`}
-                disabled={isSubmitting}
-              />
-              <Mail className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#555754]/50 pointer-events-none" />
-            </div>
+          <div>
+            <label style={labelStyle}>Email</label>
+            <FocusInput
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="e.g. maria@example.com"
+              disabled={isSubmitting}
+              iconRight={<Mail size={14} />}
+            />
           </div>
 
           {/* Notes */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-[#555754] uppercase tracking-wider">Notes</label>
-            <textarea
+          <div>
+            <label style={labelStyle}>Notes</label>
+            <FocusTextarea
               name="notes"
               value={form.notes}
               onChange={handleChange}
               placeholder="Allergies, preferences…"
               rows={3}
-              className={`${inputBase} resize-none`}
               disabled={isSubmitting}
             />
           </div>
@@ -188,25 +321,21 @@ const CustomerFormPanel: React.FC<CustomerFormPanelProps> = ({ editCustomer, onC
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm
-              bg-[#FF7A10] text-white
-              hover:bg-[#E86000]
-              active:scale-[0.98] transition-all duration-200
-              disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+            style={{ ...orangeBtn, marginTop: 4, opacity: isSubmitting ? 0.5 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
           >
             {isSubmitting ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
+                <RefreshCw size={14} style={{ animation: 'spin 1s linear infinite' }} />
                 Saving…
               </>
             ) : editCustomer ? (
               <>
-                <Pencil className="w-4 h-4" />
+                <Pencil size={14} />
                 Save Changes
               </>
             ) : (
               <>
-                <Plus className="w-4 h-4" />
+                <Plus size={14} />
                 Add Customer
               </>
             )}
@@ -228,75 +357,91 @@ interface CustomerCardProps {
   isDeleting: boolean;
 }
 
-const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onEdit, onDelete, isDeleting }) => (
-  <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-5 flex flex-col gap-4 transition-all duration-200 hover:bg-[#F4F2F0]">
-    {/* Header */}
-    <div className="flex items-start justify-between gap-2">
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="w-10 h-10 rounded-xl bg-[rgba(255,122,16,0.08)] border border-[#FF7A10]/20 flex items-center justify-center flex-shrink-0">
-          <UserCircle2 className="w-5 h-5 text-[#FF7A10]" />
-        </div>
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#1F221D] leading-tight truncate">{customer.name}</p>
-          {customer.phone && (
-            <p className="text-[11px] text-[#555754] font-medium mt-0.5 flex items-center gap-1">
-              <Phone className="w-3 h-3 flex-shrink-0" />
-              <span className="truncate">{customer.phone}</span>
+const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onEdit, onDelete, isDeleting }) => {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        ...glassCard,
+        padding: 20,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 16,
+        transition: 'background 0.2s',
+        background: hovered ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.08)',
+      }}
+    >
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+          <div style={{
+            width: 40, height: 40, borderRadius: 12,
+            background: 'rgba(255,122,16,0.15)',
+            border: '1px solid rgba(255,122,16,0.28)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+          }}>
+            <UserCircle2 size={20} color="#FF7A10" />
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <p style={{ fontSize: 14, fontWeight: 600, color: '#fff', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {customer.name}
             </p>
+            {customer.phone && (
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.50)', margin: '3px 0 0', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <Phone size={11} style={{ flexShrink: 0 }} />
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{customer.phone}</span>
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Details */}
+      {(customer.email || customer.notes) && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {customer.email && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'rgba(255,255,255,0.50)' }}>
+              <Mail size={13} style={{ flexShrink: 0, color: 'rgba(255,255,255,0.30)' }} />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{customer.email}</span>
+            </div>
+          )}
+          {customer.notes && (
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12, color: 'rgba(255,255,255,0.50)' }}>
+              <StickyNote size={13} style={{ flexShrink: 0, color: 'rgba(255,255,255,0.30)', marginTop: 1 }} />
+              <span style={{ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{customer.notes}</span>
+            </div>
           )}
         </div>
+      )}
+
+      {/* Actions */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
+        <button
+          onClick={() => onEdit(customer)}
+          style={orangeAction}
+        >
+          <Pencil size={13} />
+          Edit
+        </button>
+        <button
+          onClick={() => onDelete(customer)}
+          disabled={isDeleting}
+          style={{ ...redAction, opacity: isDeleting ? 0.4 : 1, cursor: isDeleting ? 'not-allowed' : 'pointer' }}
+        >
+          {isDeleting ? (
+            <RefreshCw size={13} style={{ animation: 'spin 1s linear infinite' }} />
+          ) : (
+            <Trash2 size={13} />
+          )}
+          Delete
+        </button>
       </div>
     </div>
-
-    {/* Details */}
-    {(customer.email || customer.notes) && (
-      <div className="flex flex-col gap-2">
-        {customer.email && (
-          <div className="flex items-center gap-2 text-xs text-[#555754]">
-            <Mail className="w-3.5 h-3.5 flex-shrink-0 text-[#555754]/60" />
-            <span className="truncate">{customer.email}</span>
-          </div>
-        )}
-        {customer.notes && (
-          <div className="flex items-start gap-2 text-xs text-[#555754]">
-            <StickyNote className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-[#555754]/60" />
-            <span className="line-clamp-2">{customer.notes}</span>
-          </div>
-        )}
-      </div>
-    )}
-
-    {/* Actions */}
-    <div className="flex gap-2 mt-auto">
-      <button
-        onClick={() => onEdit(customer)}
-        className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold
-          text-[#FF7A10] border border-[#FF7A10]/20 bg-[rgba(255,122,16,0.08)]
-          hover:bg-[rgba(255,122,16,0.12)] hover:border-[#FF7A10]/40
-          active:scale-[0.98] transition-all duration-200"
-      >
-        <Pencil className="w-3.5 h-3.5" />
-        Edit
-      </button>
-      <button
-        onClick={() => onDelete(customer)}
-        disabled={isDeleting}
-        className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold
-          text-[#C62828] border border-[#C62828]/20 bg-[#C62828]/10
-          hover:bg-[#C62828]/15 hover:border-[#C62828]/40
-          active:scale-[0.98] transition-all duration-200
-          disabled:opacity-40 disabled:cursor-not-allowed"
-      >
-        {isDeleting ? (
-          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-        ) : (
-          <Trash2 className="w-3.5 h-3.5" />
-        )}
-        Delete
-      </button>
-    </div>
-  </div>
-);
+  );
+};
 
 // ─────────────────────────────────────────────
 // Main Screen
@@ -345,47 +490,50 @@ export const CustomersScreen: React.FC = () => {
   };
 
   return (
-    <PageWrapper className="h-full overflow-y-auto p-6 pb-24 md:pb-6 scrollbar-none bg-[#F4F2F0]">
+    <PageWrapper className="h-full overflow-y-auto p-6 pb-24 md:pb-6 no-scrollbar bg-transparent">
 
       {/* ── PAGE HEADER ── */}
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[rgba(255,122,16,0.08)] border border-[#FF7A10]/20 flex items-center justify-center">
-            <Users className="w-5 h-5 text-[#FF7A10]" />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32, flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            width: 40, height: 40, borderRadius: 12,
+            background: 'rgba(255,122,16,0.15)',
+            border: '1px solid rgba(255,122,16,0.28)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <Users size={20} color="#FF7A10" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-[#1F221D] tracking-tight">Customers</h1>
-            <p className="text-xs text-[#555754] font-medium mt-0.5">
+            <h1 style={{ fontSize: 18, fontWeight: 600, color: '#fff', margin: 0, letterSpacing: '-0.01em' }}>Customers</h1>
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.50)', margin: '2px 0 0' }}>
               {customers.length} customer{customers.length !== 1 ? 's' : ''} in your CRM
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             onClick={() => fetchCustomers()}
             disabled={isLoading}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#555754] border border-[#1F221D]/10 bg-white hover:bg-[#ECEAE7] hover:text-[#1F221D] transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+            style={{ ...ghostBtn, opacity: isLoading ? 0.5 : 1, cursor: isLoading ? 'not-allowed' : 'pointer' }}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">Refresh</span>
+            <RefreshCw size={13} style={isLoading ? { animation: 'spin 1s linear infinite' } : {}} />
+            <span>Refresh</span>
           </button>
 
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold
-              bg-[#FF7A10] text-white
-              hover:bg-[#E86000]
-              active:scale-[0.98] transition-all duration-200"
+            style={{ ...orangeBtn, width: 'auto', padding: '8px 18px' }}
           >
-            <Plus className="w-4 h-4" />
+            <Plus size={15} />
             <span>Add Customer</span>
           </button>
         </div>
       </div>
 
       {/* ── TWO-COLUMN LAYOUT ── */}
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start' }}
+        className="lg:flex-row">
 
         {/* ── LEFT: FORM PANEL ── */}
         {showPanel && (
@@ -396,23 +544,28 @@ export const CustomersScreen: React.FC = () => {
         )}
 
         {/* ── RIGHT: CUSTOMER GRID ── */}
-        <div className="flex-1 min-w-0">
+        <div style={{ flex: 1, minWidth: 0, width: '100%' }}>
           {/* Loading state */}
           {isLoading && customers.length === 0 && (
-            <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center gap-3">
-              <RefreshCw className="w-7 h-7 text-[#555754]/40 animate-spin" />
-              <p className="text-sm font-semibold text-[#1F221D]/60">Loading customers…</p>
+            <div style={{ ...glassCard, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+              <RefreshCw size={28} style={{ color: 'rgba(255,255,255,0.25)', animation: 'spin 1s linear infinite' }} />
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.50)', margin: 0 }}>Loading customers…</p>
             </div>
           )}
 
           {/* Empty state */}
           {!isLoading && customers.length === 0 && (
-            <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center justify-center gap-3 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#ECEAE7] border border-[#1F221D]/10 flex items-center justify-center mb-1">
-                <Users className="w-7 h-7 text-[#555754]/40" />
+            <div style={{ ...glassCard, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, textAlign: 'center' }}>
+              <div style={{
+                width: 56, height: 56, borderRadius: 16,
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid rgba(255,255,255,0.10)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 4,
+              }}>
+                <Users size={28} color="rgba(255,255,255,0.25)" />
               </div>
-              <p className="text-sm font-semibold text-[#1F221D]/60">No customers yet</p>
-              <p className="text-xs text-[#555754]/50 max-w-xs">
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.50)', margin: 0, fontWeight: 500 }}>No customers yet</p>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', margin: 0, maxWidth: 240 }}>
                 Click "Add Customer" to start building your CRM.
               </p>
             </div>
@@ -420,7 +573,7 @@ export const CustomersScreen: React.FC = () => {
 
           {/* Customer cards grid */}
           {customers.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
               {customers.map((customer) => (
                 <CustomerCard
                   key={customer.id}

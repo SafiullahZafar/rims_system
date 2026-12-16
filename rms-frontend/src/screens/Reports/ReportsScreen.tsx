@@ -9,13 +9,86 @@ import { useAppStore } from '../../store/useAppStore';
 import { api } from '../../services/api';
 import { Expense } from '../../types';
 
+// ─── Design tokens ────────────────────────────────────────────────────────────
+
+const glass: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  borderRadius: 20,
+};
+
+const darkPanel: React.CSSProperties = {
+  background: 'rgba(0,0,0,0.35)',
+  border: '1px solid rgba(255,255,255,0.08)',
+  borderRadius: 14,
+};
+
+const inputSt: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.15)',
+  borderRadius: 10,
+  color: '#fff',
+  padding: '9px 14px',
+  fontSize: 12,
+  fontWeight: 500,
+  outline: 'none',
+};
+
+const selectSt: React.CSSProperties = {
+  ...inputSt,
+  appearance: 'none',
+  paddingRight: 32,
+  cursor: 'pointer',
+};
+
+const orangeBtn: React.CSSProperties = {
+  background: 'linear-gradient(135deg,#FF7A10,#E86000)',
+  color: '#fff',
+  boxShadow: '0 4px 16px rgba(255,122,16,0.35)',
+  borderRadius: 12,
+  border: 'none',
+  padding: '8px 16px',
+  fontSize: 12,
+  fontWeight: 700,
+  cursor: 'pointer',
+};
+
+const ghostBtn: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.14)',
+  color: 'rgba(255,255,255,0.65)',
+  borderRadius: 10,
+  padding: '8px 12px',
+  fontSize: 12,
+  fontWeight: 700,
+  cursor: 'pointer',
+};
+
+const activeTabSt: React.CSSProperties = {
+  background: 'linear-gradient(135deg,#FF7A10,#E86000)',
+  color: '#fff',
+  borderRadius: 12,
+  padding: '9px 18px',
+  fontWeight: 700,
+  fontSize: 12,
+  border: 'none',
+  cursor: 'pointer',
+};
+
+const inactiveTabSt: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  color: 'rgba(255,255,255,0.55)',
+  borderRadius: 12,
+  padding: '9px 18px',
+  fontWeight: 700,
+  fontSize: 12,
+  cursor: 'pointer',
+};
+
 // ─── Shared utils ─────────────────────────────────────────────────────────────
-
-const inputBase =
-  'bg-[#F7F5F2] border border-[#E9E5E1] rounded-xl px-3 py-2 text-sm text-[#1F221D] focus:outline-none focus:border-[#FF7A10] focus:bg-white transition-all duration-200';
-
-const labelCls =
-  'text-xs font-bold text-[#666A64] uppercase tracking-wider mb-1 block';
 
 const formatPKR = (val: number) =>
   'PKR ' + val.toLocaleString('en-PK', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -34,21 +107,94 @@ type TabId = 'expenses';
 
 // ─── Category badge ───────────────────────────────────────────────────────────
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Rent:       'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/20',
-  Utilities:  'bg-[#FF7A10]/10 text-[#FF7A10] border-[#FF7A10]/20',
-  Salaries:   'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/20',
-  Supplies:   'bg-[#6A1E55]/10 text-[#6A1E55] border-[#6A1E55]/20',
-  Other:      'bg-[#555754]/10 text-[#555754] border-[#1F221D]/10',
-  General:    'bg-[#ECEAE7] text-[#555754] border-[#1F221D]/10',
-};
-
-const categoryBadge = (cat: string) => {
-  const base = 'text-[10px] font-bold px-2 py-0.5 rounded-full border';
-  return `${base} ${CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.General}`;
+const categoryBadge = (cat: string): React.CSSProperties => {
+  const base: React.CSSProperties = {
+    borderRadius: 999,
+    padding: '2px 10px',
+    fontSize: 10,
+    fontWeight: 700,
+    display: 'inline-block',
+  };
+  switch (cat) {
+    case 'Rent':
+      return { ...base, background: 'rgba(21,101,192,0.22)', color: '#90CAF9', border: '1px solid rgba(21,101,192,0.35)' };
+    case 'Utilities':
+      return { ...base, background: 'rgba(255,122,16,0.18)', color: '#FFB74D', border: '1px solid rgba(255,122,16,0.30)' };
+    case 'Salaries':
+      return { ...base, background: 'rgba(46,125,50,0.22)', color: '#81C784', border: '1px solid rgba(46,125,50,0.35)' };
+    case 'Supplies':
+      return { ...base, background: 'rgba(106,30,85,0.22)', color: '#CE93D8', border: '1px solid rgba(106,30,85,0.35)' };
+    default:
+      return { ...base, background: 'rgba(255,255,255,0.10)', color: 'rgba(255,255,255,0.55)', border: '1px solid rgba(255,255,255,0.14)' };
+  }
 };
 
 const EXPENSE_CATEGORIES = ['General', 'Rent', 'Utilities', 'Salaries', 'Supplies', 'Other'];
+
+// ─── FocusInput helper ────────────────────────────────────────────────────────
+
+interface FocusInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  style?: React.CSSProperties;
+}
+
+const FocusInput: React.FC<FocusInputProps> = ({ style, onFocus, onBlur, ...rest }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <input
+      {...rest}
+      style={{
+        ...inputSt,
+        ...style,
+        ...(focused ? { borderColor: 'rgba(255,122,16,0.75)', background: 'rgba(255,255,255,0.12)' } : {}),
+      }}
+      onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+    />
+  );
+};
+
+interface FocusSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  style?: React.CSSProperties;
+}
+
+const FocusSelect: React.FC<FocusSelectProps> = ({ style, onFocus, onBlur, children, ...rest }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <select
+      {...rest}
+      style={{
+        ...selectSt,
+        ...style,
+        ...(focused ? { borderColor: 'rgba(255,122,16,0.75)', background: 'rgba(255,255,255,0.12)' } : {}),
+      }}
+      onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+    >
+      {children}
+    </select>
+  );
+};
+
+interface FocusTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  style?: React.CSSProperties;
+}
+
+const FocusTextarea: React.FC<FocusTextareaProps> = ({ style, onFocus, onBlur, ...rest }) => {
+  const [focused, setFocused] = useState(false);
+  return (
+    <textarea
+      {...rest}
+      style={{
+        ...inputSt,
+        ...style,
+        resize: 'none',
+        ...(focused ? { borderColor: 'rgba(255,122,16,0.75)', background: 'rgba(255,255,255,0.12)' } : {}),
+      }}
+      onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+    />
+  );
+};
 
 // ─── Expense Form Panel ───────────────────────────────────────────────────────
 
@@ -125,59 +271,138 @@ const ExpenseFormPanel: React.FC<ExpenseFormPanelProps> = ({ editExpense, onClos
     }
   };
 
+  const labelSt: React.CSSProperties = {
+    fontSize: 10,
+    fontWeight: 700,
+    color: 'rgba(255,255,255,0.50)',
+    textTransform: 'uppercase',
+    letterSpacing: '0.07em',
+    display: 'block',
+    marginBottom: 5,
+  };
+
+  const requiredSt: React.CSSProperties = { color: '#EF9A9A' };
+
   return (
-    <div className="w-full lg:w-80 xl:w-96 flex-shrink-0">
-      <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
-            {editExpense ? <Pencil className="w-4 h-4 text-[#FF7A10]" /> : <Plus className="w-4 h-4 text-[#FF7A10]" />}
-            <h2 className="text-sm font-semibold text-[#1F221D] uppercase tracking-wider">
+    <div style={{ width: 320, flexShrink: 0 }}>
+      <div style={{ ...glass, padding: 24 }}>
+        {/* Panel header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {editExpense
+              ? <Pencil style={{ width: 15, height: 15, color: '#FF7A10' }} />
+              : <Plus style={{ width: 15, height: 15, color: '#FF7A10' }} />}
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
               {editExpense ? 'Edit Expense' : 'Add Expense'}
-            </h2>
+            </span>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7] transition-all">
-            <X className="w-4 h-4" />
+          <button
+            onClick={onClose}
+            style={{ ...ghostBtn, padding: '5px 7px', borderRadius: 8 }}
+          >
+            <X style={{ width: 14, height: 14 }} />
           </button>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {/* Title */}
           <div>
-            <label className={labelCls}>Title <span className="text-[#C62828]">*</span></label>
-            <input type="text" name="title" value={form.title} onChange={handleChange}
-              placeholder="e.g. Monthly Rent" className={`w-full ${inputBase}`} disabled={isSubmitting} />
+            <label style={labelSt}>Title <span style={requiredSt}>*</span></label>
+            <FocusInput
+              type="text"
+              name="title"
+              value={form.title}
+              onChange={handleChange}
+              placeholder="e.g. Monthly Rent"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              disabled={isSubmitting}
+            />
           </div>
+
+          {/* Category */}
           <div>
-            <label className={labelCls}>Category <span className="text-[#C62828]">*</span></label>
-            <div className="relative">
-              <select name="category" value={form.category} onChange={handleChange}
-                className={`w-full ${inputBase} appearance-none pr-8`} disabled={isSubmitting}>
+            <label style={labelSt}>Category <span style={requiredSt}>*</span></label>
+            <div style={{ position: 'relative' }}>
+              <FocusSelect
+                name="category"
+                value={form.category}
+                onChange={handleChange}
+                style={{ width: '100%', boxSizing: 'border-box' }}
+                disabled={isSubmitting}
+              >
                 {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#555754]/50 pointer-events-none" />
+              </FocusSelect>
+              <ChevronDown style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', width: 14, height: 14, color: 'rgba(255,255,255,0.40)', pointerEvents: 'none' }} />
             </div>
           </div>
+
+          {/* Amount */}
           <div>
-            <label className={labelCls}>Amount (PKR) <span className="text-[#C62828]">*</span></label>
-            <input type="number" name="amount" value={form.amount} onChange={handleChange}
-              placeholder="0" min="0" step="0.01" className={`w-full ${inputBase}`} disabled={isSubmitting} />
+            <label style={labelSt}>Amount (PKR) <span style={requiredSt}>*</span></label>
+            <FocusInput
+              type="number"
+              name="amount"
+              value={form.amount}
+              onChange={handleChange}
+              placeholder="0"
+              min="0"
+              step="0.01"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              disabled={isSubmitting}
+            />
           </div>
+
+          {/* Date */}
           <div>
-            <label className={labelCls}>Date <span className="text-[#C62828]">*</span></label>
-            <input type="date" name="date" value={form.date} onChange={handleChange}
-              className={`w-full ${inputBase}`} disabled={isSubmitting} />
+            <label style={labelSt}>Date <span style={requiredSt}>*</span></label>
+            <FocusInput
+              type="date"
+              name="date"
+              value={form.date}
+              onChange={handleChange}
+              style={{ width: '100%', boxSizing: 'border-box', colorScheme: 'dark' } as React.CSSProperties}
+              disabled={isSubmitting}
+            />
           </div>
+
+          {/* Notes */}
           <div>
-            <label className={labelCls}>Notes</label>
-            <textarea name="notes" value={form.notes} onChange={handleChange}
-              placeholder="Optional notes…" rows={2}
-              className={`w-full ${inputBase} resize-none`} disabled={isSubmitting} />
+            <label style={labelSt}>Notes</label>
+            <FocusTextarea
+              name="notes"
+              value={form.notes}
+              onChange={handleChange}
+              placeholder="Optional notes…"
+              rows={2}
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              disabled={isSubmitting}
+            />
           </div>
-          <button type="submit" disabled={isSubmitting}
-            className="mt-2 w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-[#FF7A10] text-white hover:bg-[#E86000] active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
-            {isSubmitting
-              ? <><RefreshCw className="w-4 h-4 animate-spin" /> Saving…</>
-              : editExpense
-                ? <><Pencil className="w-4 h-4" /> Save Changes</>
-                : <><Plus className="w-4 h-4" /> Add Expense</>}
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            style={{
+              ...orangeBtn,
+              marginTop: 4,
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 7,
+              padding: '11px 16px',
+              opacity: isSubmitting ? 0.5 : 1,
+              cursor: isSubmitting ? 'not-allowed' : 'pointer',
+            }}
+          >
+            {isSubmitting ? (
+              <><RefreshCw style={{ width: 14, height: 14, animation: 'spin 1s linear infinite' }} /> Saving…</>
+            ) : editExpense ? (
+              <><Pencil style={{ width: 14, height: 14 }} /> Save Changes</>
+            ) : (
+              <><Plus style={{ width: 14, height: 14 }} /> Add Expense</>
+            )}
           </button>
         </form>
       </div>
@@ -197,6 +422,7 @@ const ExpensesTab: React.FC = () => {
   const [showPanel, setShowPanel] = useState(false);
   const [editExpense, setEditExpense] = useState<Expense | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [hoveredRow, setHoveredRow] = useState<number | null>(null);
 
   const fetchExpenses = useCallback(async () => {
     setIsLoading(true);
@@ -238,112 +464,161 @@ const ExpensesTab: React.FC = () => {
   return (
     <div>
       {/* Header + Controls */}
-      <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-6 items-start sm:items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-[#C62828]/10 border border-[#C62828]/20 flex items-center justify-center flex-shrink-0">
-            <DollarSign className="w-4 h-4 text-[#C62828]" />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 24, alignItems: 'center', justifyContent: 'space-between' }}>
+        {/* Section label */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 10, background: 'rgba(198,40,40,0.18)', border: '1px solid rgba(198,40,40,0.30)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <DollarSign style={{ width: 15, height: 15, color: '#EF9A9A' }} />
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#1F221D]">Expenses</p>
-            <p className="text-xs text-[#555754]">{expenses.length} record{expenses.length !== 1 ? 's' : ''}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: '#fff', margin: 0 }}>Expenses</p>
+            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.50)', margin: 0 }}>
+              {expenses.length} record{expenses.length !== 1 ? 's' : ''}
+            </p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <div className="relative flex items-center">
-            <Calendar className="absolute left-3 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
-            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)}
-              className={`${inputBase} pl-9 text-xs`} />
+
+        {/* Controls */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          {/* From date */}
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <Calendar style={{ position: 'absolute', left: 10, width: 13, height: 13, color: 'rgba(255,255,255,0.35)', pointerEvents: 'none' }} />
+            <FocusInput
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              style={{ paddingLeft: 32, colorScheme: 'dark' } as React.CSSProperties}
+            />
           </div>
-          <span className="text-xs text-[#555754]">to</span>
-          <div className="relative flex items-center">
-            <Calendar className="absolute left-3 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
-            <input type="date" value={to} onChange={(e) => setTo(e.target.value)}
-              className={`${inputBase} pl-9 text-xs`} />
+
+          <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)' }}>to</span>
+
+          {/* To date */}
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <Calendar style={{ position: 'absolute', left: 10, width: 13, height: 13, color: 'rgba(255,255,255,0.35)', pointerEvents: 'none' }} />
+            <FocusInput
+              type="date"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              style={{ paddingLeft: 32, colorScheme: 'dark' } as React.CSSProperties}
+            />
           </div>
-          <div className="relative flex items-center">
-            <Filter className="absolute left-3 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
-            <select value={category} onChange={(e) => setCategory(e.target.value)}
-              className={`${inputBase} text-xs appearance-none pl-9 pr-7 min-w-[140px]`}>
+
+          {/* Category filter */}
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <Filter style={{ position: 'absolute', left: 10, width: 13, height: 13, color: 'rgba(255,255,255,0.35)', pointerEvents: 'none' }} />
+            <FocusSelect
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              style={{ paddingLeft: 32, minWidth: 145 }}
+            >
               <option value="">All Categories</option>
               {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <ChevronDown className="absolute right-2 w-3.5 h-3.5 text-[#555754]/50 pointer-events-none" />
+            </FocusSelect>
+            <ChevronDown style={{ position: 'absolute', right: 10, width: 13, height: 13, color: 'rgba(255,255,255,0.35)', pointerEvents: 'none' }} />
           </div>
-          <button onClick={fetchExpenses} disabled={isLoading}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#555754] border border-[#1F221D]/10 bg-white hover:bg-[#ECEAE7] transition-all active:scale-95 disabled:opacity-50">
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+
+          {/* Refresh */}
+          <button
+            onClick={fetchExpenses}
+            disabled={isLoading}
+            style={{ ...ghostBtn, display: 'flex', alignItems: 'center', gap: 5, opacity: isLoading ? 0.5 : 1 }}
+          >
+            <RefreshCw style={{ width: 13, height: 13, animation: isLoading ? 'spin 1s linear infinite' : 'none' }} />
           </button>
-          <button onClick={openAdd}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#FF7A10] text-white hover:bg-[#E86000] active:scale-[0.98] transition-all">
-            <Plus className="w-4 h-4" /> Add Expense
+
+          {/* Add Expense */}
+          <button
+            onClick={openAdd}
+            style={{ ...orangeBtn, display: 'flex', alignItems: 'center', gap: 7 }}
+          >
+            <Plus style={{ width: 14, height: 14 }} /> Add Expense
           </button>
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
+      {/* Layout: form panel + table */}
+      <div style={{ display: 'flex', flexDirection: 'row', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
         {showPanel && (
           <ExpenseFormPanel editExpense={editExpense} onClose={closePanel} onSaved={fetchExpenses} />
         )}
-        <div className="flex-1 min-w-0">
+
+        <div style={{ flex: 1, minWidth: 0 }}>
           {isLoading ? (
-            <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center gap-3">
-              <RefreshCw className="w-7 h-7 text-[#555754]/40 animate-spin" />
-              <p className="text-sm font-semibold text-[#1F221D]/60">Loading expenses…</p>
+            <div style={{ ...glass, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+              <RefreshCw style={{ width: 28, height: 28, color: 'rgba(255,255,255,0.25)', animation: 'spin 1s linear infinite' }} />
+              <p style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.45)', margin: 0 }}>Loading expenses…</p>
             </div>
           ) : expenses.length === 0 ? (
-            <div className="bg-white border border-[#1F221D]/10 rounded-2xl p-10 flex flex-col items-center gap-3 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#ECEAE7] border border-[#1F221D]/10 flex items-center justify-center mb-1">
-                <DollarSign className="w-7 h-7 text-[#555754]/40" />
+            <div style={{ ...glass, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
+              <div style={{ width: 52, height: 52, borderRadius: 16, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
+                <DollarSign style={{ width: 26, height: 26, color: 'rgba(255,255,255,0.20)' }} />
               </div>
-              <p className="text-sm font-semibold text-[#1F221D]/60">No expenses found</p>
-              <p className="text-xs text-[#555754]/50">Add your first expense record above.</p>
+              <p style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.45)', margin: 0 }}>No expenses found</p>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.28)', margin: 0 }}>Add your first expense record above.</p>
             </div>
           ) : (
-            <div className="bg-white border border-[#1F221D]/10 rounded-2xl overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+            <div style={{ ...glass, overflow: 'hidden' }}>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                   <thead>
-                    <tr className="border-b border-[#1F221D]/10 bg-[#F4F2F0]">
-                      <th className="text-left text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3">Title</th>
-                      <th className="text-left text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3 hidden sm:table-cell">Category</th>
-                      <th className="text-left text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3 hidden md:table-cell">Date</th>
-                      <th className="text-right text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3">Amount</th>
-                      <th className="text-left text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3 hidden lg:table-cell">Notes</th>
-                      <th className="text-right text-xs font-semibold text-[#555754] uppercase tracking-wider px-4 py-3">Actions</th>
+                    <tr style={{ background: 'rgba(0,0,0,0.30)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                      <th className="px-4 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-white/40">Title</th>
+                      <th className="px-4 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-white/40" style={{ display: 'table-cell' }}>Category</th>
+                      <th className="px-4 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-white/40">Date</th>
+                      <th className="px-4 py-3 text-right text-[10px] font-extrabold uppercase tracking-wider text-white/40">Amount</th>
+                      <th className="px-4 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-white/40" style={{ display: 'table-cell' }}>Notes</th>
+                      <th className="px-4 py-3 text-right text-[10px] font-extrabold uppercase tracking-wider text-white/40">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1F221D]/6">
+                  <tbody>
                     {expenses.map((exp) => (
-                      <tr key={exp.id} className="hover:bg-[#F4F2F0] transition-colors">
+                      <tr
+                        key={exp.id}
+                        style={{
+                          borderTop: '1px solid rgba(255,255,255,0.06)',
+                          background: hoveredRow === exp.id ? 'rgba(255,255,255,0.05)' : 'transparent',
+                          transition: 'background 0.15s',
+                        }}
+                        onMouseEnter={() => setHoveredRow(exp.id)}
+                        onMouseLeave={() => setHoveredRow(null)}
+                      >
                         <td className="px-4 py-3">
-                          <span className="font-medium text-[#1F221D] text-sm">{exp.title}</span>
+                          <span style={{ fontWeight: 600, color: '#fff', fontSize: 13 }}>{exp.title}</span>
                         </td>
-                        <td className="px-4 py-3 hidden sm:table-cell">
-                          <span className={categoryBadge(exp.category)}>{exp.category}</span>
+                        <td className="px-4 py-3">
+                          <span style={categoryBadge(exp.category)}>{exp.category}</span>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#555754] hidden md:table-cell">
-                          <div className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
-                            {exp.date}
+                        <td className="px-4 py-3">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <Calendar style={{ width: 13, height: 13, color: 'rgba(255,255,255,0.35)', flexShrink: 0 }} />
+                            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)' }}>{exp.date}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-right">
-                          <span className="text-sm font-semibold text-[#C62828]">{formatPKR(exp.amount)}</span>
+                        <td className="px-4 py-3" style={{ textAlign: 'right' }}>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: '#EF9A9A' }}>{formatPKR(exp.amount)}</span>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#555754] hidden lg:table-cell max-w-[200px] truncate">
-                          {exp.notes ?? <span className="text-[#555754]/40">—</span>}
+                        <td className="px-4 py-3" style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {exp.notes
+                            ? <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.50)' }}>{exp.notes}</span>
+                            : <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.22)' }}>—</span>}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center justify-end gap-2">
-                            <button onClick={() => openEdit(exp)}
-                              className="p-1.5 rounded-lg text-[#FF7A10] bg-[#FF7A10]/10 border border-[#FF7A10]/20 hover:bg-[#FF7A10]/20 transition-all">
-                              <Pencil className="w-3.5 h-3.5" />
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 7 }}>
+                            <button
+                              onClick={() => openEdit(exp)}
+                              style={{ background: 'rgba(255,122,16,0.15)', border: '1px solid rgba(255,122,16,0.25)', color: '#FF7A10', borderRadius: 8, padding: '6px', cursor: 'pointer' }}
+                            >
+                              <Pencil style={{ width: 13, height: 13, display: 'block' }} />
                             </button>
-                            <button onClick={() => handleDelete(exp)} disabled={deletingId === exp.id}
-                              className="p-1.5 rounded-lg text-[#C62828] bg-[#C62828]/10 border border-[#C62828]/20 hover:bg-[#C62828]/20 transition-all disabled:opacity-40">
+                            <button
+                              onClick={() => handleDelete(exp)}
+                              disabled={deletingId === exp.id}
+                              style={{ background: 'rgba(198,40,40,0.15)', border: '1px solid rgba(198,40,40,0.25)', color: '#EF9A9A', borderRadius: 8, padding: '6px', cursor: deletingId === exp.id ? 'not-allowed' : 'pointer', opacity: deletingId === exp.id ? 0.5 : 1 }}
+                            >
                               {deletingId === exp.id
-                                ? <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                                : <Trash2 className="w-3.5 h-3.5" />}
+                                ? <RefreshCw style={{ width: 13, height: 13, display: 'block', animation: 'spin 1s linear infinite' }} />
+                                : <Trash2 style={{ width: 13, height: 13, display: 'block' }} />}
                             </button>
                           </div>
                         </td>
@@ -352,17 +627,18 @@ const ExpensesTab: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-              {/* Summary */}
-              <div className="border-t border-[#1F221D]/10 bg-[#F4F2F0] px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Receipt className="w-4 h-4 text-[#555754]" />
-                  <span className="text-xs font-semibold text-[#555754]">
-                    Total Records: <span className="text-[#1F221D]">{expenses.length}</span>
+
+              {/* Summary footer */}
+              <div style={{ background: 'rgba(0,0,0,0.25)', borderTop: '1px solid rgba(255,255,255,0.08)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Receipt style={{ width: 15, height: 15, color: 'rgba(255,255,255,0.40)' }} />
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.50)' }}>
+                    Total Records: <span style={{ color: '#fff' }}>{expenses.length}</span>
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-[#555754]">Total Expenses:</span>
-                  <span className="text-sm font-bold text-[#C62828]">{formatPKR(total)}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.50)' }}>Total Expenses:</span>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#EF9A9A' }}>{formatPKR(total)}</span>
                 </div>
               </div>
             </div>
@@ -379,25 +655,25 @@ export const ReportsScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('expenses');
 
   const tabs: { id: TabId; label: string; icon: React.FC<React.SVGProps<SVGSVGElement>> }[] = [
-    { id: 'expenses',  label: 'Expenses',  icon: DollarSign },
+    { id: 'expenses', label: 'Expenses', icon: DollarSign },
   ];
 
   return (
-    <PageWrapper className="h-full overflow-y-auto bg-white">
+    <PageWrapper className="h-full overflow-y-auto bg-transparent">
       <div className="p-4 sm:p-6 max-w-7xl mx-auto">
         {/* Page header */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#FF7A10]/10 border border-[#FF7A10]/20 flex items-center justify-center flex-shrink-0">
-            <BarChart2 className="w-5 h-5 text-[#FF7A10]" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
+          <div style={{ width: 42, height: 42, borderRadius: 14, background: 'rgba(255,122,16,0.18)', border: '1px solid rgba(255,122,16,0.30)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <BarChart2 style={{ width: 20, height: 20, color: '#FF7A10' }} />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#1F221D]">Reports</h1>
-            <p className="text-xs text-[#555754]">Expense tracking and monthly summaries</p>
+            <h1 style={{ fontSize: 18, fontWeight: 800, color: '#fff', margin: 0 }}>Reports</h1>
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.50)', margin: 0 }}>Expense tracking and monthly summaries</p>
           </div>
         </div>
 
         {/* Tab bar */}
-        <div className="flex gap-2 mb-6 flex-wrap">
+        <div style={{ display: 'flex', gap: 8, marginBottom: 24, flexWrap: 'wrap' }}>
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -405,15 +681,10 @@ export const ReportsScreen: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all active:scale-[0.98] ${
-                  isActive
-                    ? 'bg-[#FF7A10] text-white shadow-sm'
-                    : 'bg-white text-[#555754] border border-[#1F221D]/10 hover:bg-[#ECEAE7]'
-                }`}
+                style={{ ...(isActive ? activeTabSt : inactiveTabSt), display: 'flex', alignItems: 'center', gap: 7 }}
               >
-                <Icon className="w-4 h-4" />
-                <span className="hidden sm:inline">{tab.label}</span>
-                <span className="sm:hidden">{tab.label.split(' ')[0]}</span>
+                <Icon style={{ width: 14, height: 14 }} />
+                {tab.label}
               </button>
             );
           })}
@@ -422,6 +693,9 @@ export const ReportsScreen: React.FC = () => {
         {/* Tab content */}
         {activeTab === 'expenses' && <ExpensesTab />}
       </div>
+
+      {/* Keyframe for spin animation */}
+      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </PageWrapper>
   );
 };
