@@ -8,7 +8,6 @@ export const getBackgroundModule = (pathname: string): BackgroundModule => {
     return 'dashboard';
   }
 
-  // POS Operations and Catalog/CRM (tables, order, kitchen, payment, reservations, services, customers)
   const isPosOrCatalog = [
     '/tables',
     '/order',
@@ -23,7 +22,6 @@ export const getBackgroundModule = (pathname: string): BackgroundModule => {
     return 'pos';
   }
 
-  // Management / Inventory / People / Analytics / Administration / Super Admin
   return 'management';
 };
 
@@ -39,32 +37,35 @@ export const GlassBackground: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none select-none overflow-hidden -z-20" aria-hidden="true">
-      {/* Background Image Layer 1: Dashboard Sky Lounge */}
+      {/* Background Image Layer 1: Dashboard */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700 ease-in-out ${
           activeModule === 'dashboard' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.dashboard})` }}
       />
 
-      {/* Background Image Layer 2: POS Operations & Fine Dining Hall */}
+      {/* Background Image Layer 2: POS */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700 ease-in-out ${
           activeModule === 'pos' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.pos})` }}
       />
 
-      {/* Background Image Layer 3: Management, Wine Cellar & Administration Lounge */}
+      {/* Background Image Layer 3: Management */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-100 transition-opacity duration-700 ease-in-out ${
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700 ease-in-out ${
           activeModule === 'management' ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ backgroundImage: `url(${BACKGROUND_IMAGES.management})` }}
       />
 
-      {/* Ultra-clear vivid background wallpaper - zero dimming */}
-      <div className="absolute inset-0 pointer-events-none" />
+      {/* Dark overlay — makes bg image moody/dark so white text reads perfectly */}
+      <div className="absolute inset-0 bg-black/60" />
+
+      {/* Subtle warm vignette from bottom for depth */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
     </div>
   );
 };

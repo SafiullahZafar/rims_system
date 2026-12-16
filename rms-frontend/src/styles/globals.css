@@ -4,7 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Modern Crystal Glassmorphism Design System Tokens ───────────────────── */
+/* ── Dark-Glass Design System Tokens ─────────────────────────────────────── */
 :root {
   --orange-50:  #FFF3E0;
   --orange-100: #FFE0B2;
@@ -16,13 +16,13 @@
   --orange-700: #CC5200;
 
   --bg:         transparent;
-  --card:       rgba(255, 255, 255, 0.22);
-  --card-hover: rgba(255, 255, 255, 0.32);
-  --surface:    rgba(255, 255, 255, 0.15);
-  --text:       #0A0D0B;
-  --muted:      #2A2E28;
-  --border:     rgba(255, 255, 255, 0.40);
-  --divider:    rgba(255, 255, 255, 0.20);
+  --card:       rgba(255, 255, 255, 0.10);
+  --card-hover: rgba(255, 255, 255, 0.16);
+  --surface:    rgba(255, 255, 255, 0.08);
+  --text:       #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.70);
+  --border:     rgba(255, 255, 255, 0.18);
+  --divider:    rgba(255, 255, 255, 0.12);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,43 +30,62 @@
 html, body, #root {
   height: 100%;
   width: 100%;
-  background-color: transparent;
+  background-color: #0a0a0a;
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: var(--text);
+  color: #FFFFFF;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 500;
-  background-color: transparent;
+  background-color: #0a0a0a;
 }
 
-/* ── Sharp Typography & High-Contrast Readability ────────────────────────── */
+/* ── Typography — All White on Dark ─────────────────────────────────────── */
 strong, b { font-weight: 800; }
 h1, h2, h3, h4, h5, h6 {
-  color: #0A0D0B;
+  color: #FFFFFF !important;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-/* ── Sleek Translucent Glass Scrollbars ───────────────────────────────────── */
-::-webkit-scrollbar       { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.50); backdrop-filter: blur(8px); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 122, 16, 0.85); }
+p, span, label, div {
+  /* don't force white globally — only override where inherited dark values sneak in */
+}
 
-/* Hide scrollbar utility */
+/* Force all text-[#1F221D], text-[#0A0D0B], text-[#0F1310] etc to white */
+.text-\[\#1F221D\],
+.text-\[\#0A0D0B\],
+.text-\[\#0F1310\],
+.text-\[\#1E2318\],
+.text-\[\#262B24\],
+.text-\[\#2D312A\] {
+  color: #FFFFFF !important;
+}
+
+.text-\[\#4D524A\],
+.text-\[\#666A64\],
+.text-\[\#2A2E28\],
+.text-\[\#2F342C\],
+.text-\[\#323730\] {
+  color: rgba(255, 255, 255, 0.70) !important;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 122, 16, 0.75); }
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* ── Selection ───────────────────────────────────────────────────────────── */
 ::selection { background: #FF7A10; color: #ffffff; }
 
-/* ── Core Glassmorphism Components & Crystal Translucent Cards ───────────── */
+/* ── Core Dark Glassmorphism Cards ───────────────────────────────────────── */
 
-/* Crystal Translucent Glass Card - Subtle Blur allows Background Image to Shine Through */
 .rms-card,
 .glass-card,
 div[class*="rounded-2xl"].bg-white,
@@ -76,45 +95,49 @@ div[class*="bg-white/80"],
 div[class*="bg-white/85"],
 div[class*="bg-white/30"],
 div[class*="bg-white/32"],
-div[class*="bg-white/35"] {
-  background: rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(8px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+div[class*="bg-white/35"],
+div[class*="bg-white/20"],
+div[class*="bg-white/22"] {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 20px !important;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.30) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 div[class*="rounded-2xl"].bg-white:hover,
 div[class*="bg-white/80"]:hover,
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.30) !important;
-  border-color: rgba(255, 255, 255, 0.65) !important;
-  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
-/* Glass Panel / Container */
+/* Glass Panel */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.20) !important;
-  backdrop-filter: blur(8px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.40) !important;
-  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.08) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.30) !important;
 }
 
-/* Edge-to-Edge Glass Sidebar & Header */
+/* ── Edge-to-Edge Dark Glass Sidebar & Header ────────────────────────────── */
 aside,
 aside[class*="bg-white"],
 header,
 header[class*="bg-white"] {
-  background: rgba(255, 255, 255, 0.20) !important;
-  backdrop-filter: blur(10px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
-  border-color: rgba(255, 255, 255, 0.40) !important;
+  background: rgba(10, 10, 10, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
 }
 
-/* Glass Sub-Surfaces, Table Headers & Inner Containers */
+/* ── Tables on Dark Glass ─────────────────────────────────────────────────── */
 thead,
 thead.bg-\[\#F7F5F2\],
 thead.bg-\[\#F4F2F0\],
@@ -122,117 +145,171 @@ div.bg-\[\#F7F5F2\],
 div.bg-\[\#F4F2F0\],
 div.bg-\[\#ECEAE7\],
 .custom-scrollbar thead {
-  background: rgba(255, 255, 255, 0.22) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Table rows on glass */
 tbody tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   transition: background 0.15s ease;
 }
 tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.30) !important;
+  background-color: rgba(255, 255, 255, 0.10) !important;
 }
 
-/* Table typography contrast */
 td, th {
-  color: #0F1310 !important;
+  color: #FFFFFF !important;
   font-weight: 600;
 }
 th {
-  color: #262B24 !important;
+  color: rgba(255, 255, 255, 0.80) !important;
   font-weight: 800;
 }
 
-/* Glass Input */
+/* ── Dark Glass Input ─────────────────────────────────────────────────────── */
 .rms-input,
 .glass-input,
 input,
 input.bg-white,
-input[class*="bg-white"] {
-  background: rgba(255, 255, 255, 0.30) !important;
+input[class*="bg-white"],
+input[class*="bg-\[#F7F5F2\]"],
+input[class*="bg-\[#F4F2F0\]"] {
+  background: rgba(255, 255, 255, 0.10) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
   border-radius: 12px;
   padding: 10px 16px;
   font-size: 14px;
   font-weight: 600;
-  color: #0F1310 !important;
+  color: #FFFFFF !important;
   outline: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) inset;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) inset;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 .rms-input::placeholder,
 .glass-input::placeholder,
-input::placeholder { color: rgba(30, 35, 28, 0.65) !important; }
+input::placeholder { color: rgba(255, 255, 255, 0.45) !important; }
 .rms-input:focus,
 .glass-input:focus,
 input:focus {
   border-color: rgba(255, 122, 16, 0.85) !important;
-  background: rgba(255, 255, 255, 0.55) !important;
-  box-shadow: 0 0 0 3px rgba(255, 122, 16, 0.25);
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 16, 0.20);
 }
 
-/* Glass Buttons */
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
 .rms-btn-primary {
   background: linear-gradient(135deg, #FF7A10 0%, #E86000 100%) !important;
   color: #fff !important;
-  border: 1px solid rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.20);
   border-radius: 12px;
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(255, 122, 16, 0.40);
+  box-shadow: 0 6px 18px rgba(255, 122, 16, 0.45);
   transition: all 0.2s ease;
 }
 .rms-btn-primary:hover  {
   background: linear-gradient(135deg, #FF8D30 0%, #F06A00 100%) !important;
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(255, 122, 16, 0.50);
+  box-shadow: 0 8px 24px rgba(255, 122, 16, 0.55);
 }
 .rms-btn-primary:active { transform: scale(0.98); }
 
 .rms-btn-secondary {
-  background: rgba(255, 255, 255, 0.30) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #0F1310 !important;
-  border: 1px solid rgba(255, 255, 255, 0.50);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 12px;
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   transition: all 0.2s ease;
 }
 .rms-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.20) !important;
   border-color: rgba(255, 122, 16, 0.4);
 }
 
-/* Orange tint badges */
+/* ── Badges ──────────────────────────────────────────────────────────────── */
 .badge-orange {
-  background: rgba(255, 243, 224, 0.65) !important;
+  background: rgba(255, 122, 16, 0.25) !important;
   backdrop-filter: blur(8px);
-  color: #B34400 !important;
-  border: 1px solid rgba(255, 183, 77, 0.50);
+  color: #FFB74D !important;
+  border: 1px solid rgba(255, 122, 16, 0.40);
   border-radius: 999px;
   padding: 3px 12px;
   font-size: 11px;
   font-weight: 800;
 }
 
-/* Borders refinement across glass layout */
+/* ── Border overrides ─────────────────────────────────────────────────────── */
 .border-\[\#E9E5E1\],
 .border-\[\#EBEBEB\],
 .border-\[\#1F221D\]\/10,
 .border-\[\#1F221D\]\/12,
 .border-\[\#1F221D\]\/15 {
-  border-color: rgba(255, 255, 255, 0.40) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── Light bg overrides — make them dark glass ───────────────────────────── */
+.bg-\[\#F7F5F2\],
+.bg-\[\#F4F2F0\],
+.bg-\[\#ECEAE7\],
+.bg-\[\#F0EDE9\] {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Select / dropdown dark glass */
+select {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+select option {
+  background: #1a1a1a !important;
+  color: #FFFFFF !important;
+}
+
+/* Trend badge overrides for dark bg */
+.bg-\[\#2E7D32\]\/10 { background: rgba(46, 125, 50, 0.25) !important; }
+.text-\[\#2E7D32\]   { color: #81C784 !important; }
+.bg-\[\#C62828\]\/10 { background: rgba(198, 40, 40, 0.25) !important; }
+.text-\[\#C62828\]   { color: #EF9A9A !important; }
+
+/* ── Role toggle & light panels on login stay readable ───────────────────── */
+.bg-\[\#F7F5F2\].border.border-\[\#E9E5E1\] {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Keypad buttons on login */
+.bg-\[\#F7F5F2\]:not(html):not(body) {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+}
+.hover\:bg-\[\#E9E5E1\]:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ── Recharts / chart text ───────────────────────────────────────────────── */
+.recharts-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text {
+  fill: rgba(255, 255, 255, 0.75) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(10, 10, 10, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
 }

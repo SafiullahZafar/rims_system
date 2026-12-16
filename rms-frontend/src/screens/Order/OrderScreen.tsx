@@ -42,17 +42,17 @@ const CartPanel: React.FC<CartPanelProps> = ({
   <div className={`flex flex-col flex-1 min-h-0 overflow-hidden ${compact ? 'compact' : ''}`}>
 
     {/* Customer Info */}
-    <div className="px-4 py-3 border-b border-[#1F221D]/10 flex-shrink-0 bg-[#F4F2F0]">
+    <div className="px-4 py-3 border-b border-white/10 flex-shrink-0" style={{ background: 'rgba(0,0,0,0.30)' }}>
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#555754]">Customer Information</span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">Customer Information</span>
         <div className="bg-[#FF7A10] text-white font-semibold text-xs px-2.5 py-1 rounded-lg leading-none">
           {tableDisplayCode}
         </div>
       </div>
       <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)}
-        className="bg-transparent text-sm font-medium text-[#1F221D] outline-none border-b border-[#1F221D]/10 focus:border-[#FF7A10] pb-0.5 w-full transition-colors"
+        className="bg-transparent text-sm font-medium text-white outline-none border-b border-white/15 focus:border-[#FF7A10] pb-0.5 w-full transition-colors placeholder:text-white/30"
         placeholder="Guest Name" />
-      <div className="flex items-center justify-between mt-1.5 text-[10px] text-[#555754]">
+      <div className="flex items-center justify-between mt-1.5 text-[10px] text-white/40">
         <span>Table {tableDisplayCode} · Dine in</span>
         <span className="font-mono">{currentTime}</span>
       </div>
@@ -60,7 +60,7 @@ const CartPanel: React.FC<CartPanelProps> = ({
 
     {/* Order Details label */}
     <div className="px-4 pt-3 pb-1 flex-shrink-0 flex items-center justify-between">
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#555754]">Order Details</span>
+      <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">Order Details</span>
       {cartCount > 0 && <span className="text-[10px] text-[#FF7A10] font-semibold">{cartCount} items</span>}
     </div>
 
@@ -76,40 +76,43 @@ const CartPanel: React.FC<CartPanelProps> = ({
           const note = cartNotes[c.item.id] || '';
           const isEditing = editingNoteId === c.item.id;
           return (
-            <div key={c.item.id} className="bg-white border border-[#1F221D]/10 rounded-xl p-2.5 hover:bg-[#F4F2F0] transition-all duration-200">
+            <div key={c.item.id} className="rounded-xl p-2.5 transition-all duration-200" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.14)')}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.08)')}>
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#1F221D] line-clamp-1">{c.item.name}</p>
+                  <p className="text-xs font-semibold text-white line-clamp-1">{c.item.name}</p>
                   <p className="text-xs text-[#FF7A10] font-semibold mt-0.5">PKR {(c.item.price * c.quantity).toFixed(2)}</p>
                 </div>
-                <div className="flex items-center gap-1 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-full px-1 py-0.5 flex-shrink-0">
+                <div className="flex items-center gap-1 rounded-full px-1 py-0.5 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.15)' }}>
                   <button onClick={() => updateQuantity(c.item.id, c.quantity - 1)}
-                    className="w-5 h-5 rounded-full flex items-center justify-center transition-all active:scale-90 text-[#555754] hover:text-[#1F221D]">
+                    className="w-5 h-5 rounded-full flex items-center justify-center transition-all active:scale-90 text-white/50 hover:text-white">
                     {c.quantity === 1
-                      ? <X className="w-2.5 h-2.5 text-[#C62828]/70 hover:text-[#C62828]" />
+                      ? <X className="w-2.5 h-2.5 text-red-400 hover:text-red-300" />
                       : <Minus className="w-2.5 h-2.5" />}
                   </button>
-                  <span className="text-[11px] font-semibold text-[#1F221D] w-4 text-center">{c.quantity}</span>
+                  <span className="text-[11px] font-semibold text-white w-4 text-center">{c.quantity}</span>
                   <button onClick={() => addItem(c.item)}
                     className="w-5 h-5 rounded-full bg-[#FF7A10] flex items-center justify-center active:scale-90">
                     <Plus className="w-2.5 h-2.5 text-white" />
                   </button>
                 </div>
               </div>
-              <div className="border-t border-[#1F221D]/06 pt-1.5">
+              <div className="pt-1.5" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                 {isEditing ? (
                   <div className="flex gap-1.5 items-center">
                     <input type="text" placeholder="Add note..." defaultValue={note}
                       onKeyDown={(e) => { if (e.key === 'Enter') handleSaveNote(c.item.id, (e.target as HTMLInputElement).value); }}
                       onBlur={(e) => handleSaveNote(c.item.id, e.target.value)}
-                      className="flex-1 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-lg px-2 py-0.5 text-[11px] text-[#1F221D] outline-none focus:border-[#FF7A10]/50"
+                      className="flex-1 rounded-lg px-2 py-0.5 text-[11px] text-white outline-none"
+                      style={{ background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.18)' }}
                       autoFocus />
-                    <button onClick={() => setEditingNoteId(null)} className="text-[#555754] hover:text-[#1F221D]"><X className="w-3 h-3" /></button>
+                    <button onClick={() => setEditingNoteId(null)} className="text-white/40 hover:text-white"><X className="w-3 h-3" /></button>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-1">
-                    {note ? <span className="text-[10px] text-[#555754]/60 italic truncate">"{note}"</span>
-                      : <span className="text-[10px] text-[#555754]/30">No notes</span>}
+                    {note ? <span className="text-[10px] text-white/40 italic truncate">"{note}"</span>
+                      : <span className="text-[10px] text-white/20">No notes</span>}
                     <button onClick={() => setEditingNoteId(c.item.id)}
                       className="text-[10px] text-[#FF7A10]/80 hover:text-[#FF7A10] flex items-center gap-0.5 flex-shrink-0 active:scale-95">
                       <FileText className="w-2.5 h-2.5" />{note ? 'Edit' : 'Notes'}
@@ -125,16 +128,16 @@ const CartPanel: React.FC<CartPanelProps> = ({
 
     {/* Totals + Proceed — pinned at bottom */}
     {cartItems.length > 0 && (
-      <div className="px-4 py-3 border-t border-[#1F221D]/10 bg-[#F4F2F0] flex-shrink-0 space-y-2.5">
+      <div className="px-4 py-3 border-t border-white/10 flex-shrink-0 space-y-2.5" style={{ background: 'rgba(0,0,0,0.30)' }}>
         <div className="space-y-1.5 text-xs">
-          <div className="flex justify-between text-[#555754]">
-            <span>Items ({cartCount})</span><span className="text-[#1F221D]">PKR {subtotal.toFixed(2)}</span>
+          <div className="flex justify-between text-white/50">
+            <span>Items ({cartCount})</span><span className="text-white">PKR {subtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-[#555754]">
-            <span>Tax (10%)</span><span className="text-[#1F221D]">PKR {tax.toFixed(2)}</span>
+          <div className="flex justify-between text-white/50">
+            <span>Tax (10%)</span><span className="text-white">PKR {tax.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between font-semibold text-sm border-t border-[#1F221D]/10 pt-2">
-            <span className="text-[#1F221D]">Total</span>
+          <div className="flex justify-between font-semibold text-sm pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.10)' }}>
+            <span className="text-white">Total</span>
             <span className="text-[#FF7A10]">PKR {total.toFixed(2)}</span>
           </div>
         </div>
@@ -223,42 +226,42 @@ export const OrderScreen: React.FC = () => {
           return (
             <button key={cat} onClick={() => { setActiveCategory(cat); onSelect?.(); }}
               className={`w-full rounded-xl px-3 py-3 text-left border transition-all duration-200 active:scale-[0.98] ${
-                isActive ? 'bg-[rgba(255,122,16,0.08)] border-[#FF7A10]/30 text-[#1F221D]'
-                : 'bg-transparent border-transparent text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7]'
-              }`}>
+                isActive ? 'border-[#FF7A10]/30 text-white'
+                : 'bg-transparent border-transparent text-white/50 hover:text-white hover:bg-white/08'
+              }`}
+              style={isActive ? { background: 'rgba(255,122,16,0.15)' } : {}}>
               <p className="text-sm font-semibold leading-none">{cat}</p>
-              <p className={`text-[11px] mt-1 font-medium ${isActive ? 'text-[#FF7A10]' : 'text-[#555754]/50'}`}>{count} Items</p>
+              <p className={`text-[11px] mt-1 font-medium ${isActive ? 'text-[#FF7A10]' : 'text-white/30'}`}>{count} Items</p>
             </button>
           );
         })}
       </div>
       <button onClick={() => navigate('/tables')}
-        className="mt-3 flex items-center justify-center gap-2 py-2.5 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-xl text-xs font-semibold text-[#555754] hover:text-[#1F221D] transition-all active:scale-95 flex-shrink-0">
+        className="mt-3 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white/50 hover:text-white transition-all active:scale-95 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
         <ArrowLeft className="w-3.5 h-3.5" />Floor Map
       </button>
     </div>
   );
 
   return (
-    <PageWrapper className="h-full flex flex-col overflow-hidden font-sans select-none bg-[#F4F2F0]">
+    <PageWrapper className="h-full flex flex-col overflow-hidden font-sans select-none bg-transparent">
 
       {/* ── MOBILE TOP BAR ── */}
-      <div className="md:hidden flex items-center gap-2 px-3 py-2.5 border-b border-[#1F221D]/10 bg-white flex-shrink-0 z-10">
+      <div className="md:hidden flex items-center gap-2 px-3 py-2.5 border-b border-white/10 flex-shrink-0 z-10" style={{ background: 'rgba(0,0,0,0.50)', backdropFilter: 'blur(12px)' }}>
         <button onClick={() => navigate('/tables')}
-          className="p-1.5 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-lg text-[#555754] active:scale-90">
+          className="p-1.5 rounded-lg text-white/60 active:scale-90" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div className="relative flex-1">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#555754]" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/40" />
           <input type="text" placeholder="Search menu..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-lg text-xs text-[#1F221D] placeholder-[#555754]/50 outline-none focus:border-[#FF7A10]/40" />
+            className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs text-white placeholder:text-white/30 outline-none"
+            style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }} />
         </div>
-        <button onClick={() => setCartOpen(true)} className="relative p-1.5 bg-[#F4F2F0] border border-[#1F221D]/10 rounded-lg text-[#555754]">
+        <button onClick={() => setCartOpen(true)} className="relative p-1.5 rounded-lg text-white/60" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
           <FileText className="w-4 h-4" />
           {cartCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF7A10] text-white text-[9px] font-semibold rounded-full flex items-center justify-center">
-              {cartCount}
-            </span>
+            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF7A10] text-white text-[9px] font-semibold rounded-full flex items-center justify-center">{cartCount}</span>
           )}
         </button>
       </div>
@@ -301,44 +304,46 @@ export const OrderScreen: React.FC = () => {
                   const qty = cartItems.find((c) => c.item.id === item.id)?.quantity ?? 0;
                   return (
                     <div key={item.id} onClick={() => addItem(item)}
-                      className={`relative group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 select-none border cursor-pointer ${
-                        qty > 0 ? 'bg-white border-[#FF7A10]/40' : 'bg-white border-[#1F221D]/10 hover:border-[#1F221D]/20 hover:bg-[#F4F2F0]'
-                      }`}>
-                      <div className="h-32 lg:h-36 w-full overflow-hidden relative bg-[#ECEAE7] flex-shrink-0 border-b border-[#1F221D]/06">
+                      className={`relative group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 select-none border cursor-pointer`}
+                      style={{
+                        background: qty > 0 ? 'rgba(255,122,16,0.12)' : 'rgba(255,255,255,0.08)',
+                        border: `1px solid ${qty > 0 ? 'rgba(255,122,16,0.40)' : 'rgba(255,255,255,0.12)'}`,
+                      }}>
+                      <div className="h-32 lg:h-36 w-full overflow-hidden relative flex-shrink-0" style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                         {item.image ? (
                           <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-3xl">{item.emoji}</div>
                         )}
                         {item.popular && (
-                          <span className="absolute top-2 left-2 bg-[#2E7D32]/10 text-[#2E7D32] text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#2E7D32]/20">Popular</span>
+                          <span className="absolute top-2 left-2 bg-emerald-500/20 text-emerald-300 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-emerald-400/30">Popular</span>
                         )}
                         {item.discount && (
-                          <span className="absolute top-2 right-2 bg-[#C62828]/10 text-[#C62828] text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#C62828]/20">Disc {item.discount}%</span>
+                          <span className="absolute top-2 right-2 bg-red-500/20 text-red-300 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-red-400/30">Disc {item.discount}%</span>
                         )}
                       </div>
                       <div className="flex flex-col flex-1 p-3 gap-2">
                         <div>
-                          <h3 className="text-xs font-semibold text-[#1F221D] line-clamp-1 leading-snug tracking-wide">{item.name}</h3>
-                          <p className="text-[10px] text-[#555754] mt-1 line-clamp-2 leading-relaxed min-h-[2rem]">{item.description || 'Delicately cooked fresh seasonal ingredients.'}</p>
+                          <h3 className="text-xs font-semibold text-white line-clamp-1 leading-snug tracking-wide">{item.name}</h3>
+                          <p className="text-[10px] text-white/40 mt-1 line-clamp-2 leading-relaxed min-h-[2rem]">{item.description || 'Delicately cooked fresh seasonal ingredients.'}</p>
                         </div>
-                        <div className="flex items-center justify-between mt-auto border-t border-[#1F221D]/06 pt-2">
+                        <div className="flex items-center justify-between mt-auto pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                           <div>
                             {item.discount ? (
                               <div>
                                 <span className="text-sm font-semibold text-[#FF7A10]">PKR {item.price.toFixed(2)}</span>
-                                <span className="text-[9px] text-[#555754] line-through block leading-none opacity-60">PKR {(item.price / (1 - item.discount / 100)).toFixed(2)}</span>
+                                <span className="text-[9px] text-white/30 line-through block leading-none">PKR {(item.price / (1 - item.discount / 100)).toFixed(2)}</span>
                               </div>
                             ) : (
-                              <span className="text-sm font-semibold text-[#1F221D]">PKR {item.price.toFixed(2)}</span>
+                              <span className="text-sm font-semibold text-white">PKR {item.price.toFixed(2)}</span>
                             )}
                           </div>
-                          <div className="flex items-center bg-[#F4F2F0] border border-[#1F221D]/10 rounded-full p-0.5 gap-1" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center rounded-full p-0.5 gap-1" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }} onClick={(e) => e.stopPropagation()}>
                             <button onClick={() => qty > 0 && updateQuantity(item.id, qty - 1)} disabled={qty === 0}
-                              className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${qty > 0 ? 'text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7] active:scale-90' : 'text-[#1F221D]/15'}`}>
+                              className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${qty > 0 ? 'text-white/60 hover:text-white active:scale-90' : 'text-white/15'}`}>
                               <Minus className="w-3 h-3" />
                             </button>
-                            <span className="w-4 text-center text-[11px] font-semibold text-[#1F221D] font-mono">{qty}</span>
+                            <span className="w-4 text-center text-[11px] font-semibold text-white font-mono">{qty}</span>
                             <button onClick={() => addItem(item)}
                               className="w-6 h-6 rounded-full bg-[#FF7A10] flex items-center justify-center active:scale-90 transition-transform duration-200">
                               <Plus className="w-3 h-3 text-white" />
@@ -420,11 +425,11 @@ export const OrderScreen: React.FC = () => {
 
       {/* MOBILE CART BOTTOM SHEET */}
       {cartOpen && (
-        <div className="md:hidden fixed inset-0 bg-[#1F221D]/40 z-50 flex items-end" onClick={() => setCartOpen(false)}>
-          <div className="w-full bg-white rounded-t-3xl flex flex-col max-h-[85vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#1F221D]/10 flex-shrink-0">
-              <span className="text-sm font-semibold text-[#1F221D]">Your Order</span>
-              <button onClick={() => setCartOpen(false)} className="p-1.5 rounded-lg text-[#555754] hover:text-[#1F221D] hover:bg-[#ECEAE7]"><X className="w-4 h-4" /></button>
+        <div className="md:hidden fixed inset-0 bg-black/60 z-50 flex items-end" onClick={() => setCartOpen(false)}>
+          <div className="w-full rounded-t-3xl flex flex-col max-h-[85vh] overflow-hidden" style={{ background: 'rgba(10,10,10,0.95)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)' }} onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 flex-shrink-0">
+              <span className="text-sm font-semibold text-white">Your Order</span>
+              <button onClick={() => setCartOpen(false)} className="p-1.5 rounded-lg text-white/50 hover:text-white" style={{ background: 'rgba(255,255,255,0.08)' }}><X className="w-4 h-4" /></button>
             </div>
             <CartPanel cartItems={cartItems} cartNotes={cartNotes} cartCount={cartCount}
               subtotal={subtotal} tax={tax} total={total} customerName={customerName}

@@ -28,7 +28,7 @@ export const Header: React.FC<HeaderProps> = ({ title, breadcrumb, onMenuClick, 
   useEffect(() => {
     if (!isSuperAdmin) return;
     api.getManagedBusinesses()
-      .then((items) => setBusinesses(items.filter((business) => business.is_active)))
+      .then((items) => setBusinesses(items.filter((b) => b.is_active)))
       .catch(() => setBusinesses([]));
   }, [isSuperAdmin]);
 
@@ -48,13 +48,16 @@ export const Header: React.FC<HeaderProps> = ({ title, breadcrumb, onMenuClick, 
     d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
   return (
-    <header className="h-16 bg-white/20 backdrop-blur-md border-b border-white/40 px-6 flex items-center justify-between select-none flex-shrink-0 gap-4 shadow-xs z-20">
+    <header
+      className="h-16 border-b border-white/10 px-6 flex items-center justify-between select-none flex-shrink-0 gap-4 z-20"
+      style={{ background: 'rgba(5, 5, 5, 0.55)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
+    >
       {/* Left: Mobile Toggle + Breadcrumb & Title */}
       <div className="flex items-center gap-3.5 flex-shrink-0">
         {onMenuClick && (
           <button
             onClick={onMenuClick}
-            className="md:hidden p-2 rounded-xl bg-white/40 border border-white/40 text-[#1F221D] hover:text-black cursor-pointer transition-colors"
+            className="md:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-white/20 cursor-pointer transition-colors"
             title="Toggle Menu"
           >
             <Menu className="w-5 h-5" />
@@ -62,82 +65,107 @@ export const Header: React.FC<HeaderProps> = ({ title, breadcrumb, onMenuClick, 
         )}
         <div className="flex flex-col">
           {breadcrumb && (
-            <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#2F342C]">
+            <span className="text-[10px] uppercase tracking-widest font-extrabold text-white/45">
               {breadcrumb}
             </span>
           )}
-          <h2 className="text-base font-black text-[#0F1310] leading-tight tracking-tight">{title}</h2>
+          <h2 className="text-base font-black text-white leading-tight tracking-tight">{title}</h2>
         </div>
       </div>
 
       {/* Center: Global Search Bar */}
       <div className="hidden lg:flex items-center gap-3 flex-1 max-w-xl mx-4">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#323730]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
           <input
             type="text"
             placeholder="Search orders, tables, menu dishes, staff..."
-            className="w-full bg-white/30 backdrop-blur-md border border-white/45 rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-[#0F1310] outline-none focus:border-[#FF7A10] focus:bg-white/60 transition-all placeholder-[#323730]/75 shadow-xs"
+            className="w-full rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-white outline-none transition-all"
+            style={{
+              background: 'rgba(255,255,255,0.08)',
+              border: '1px solid rgba(255,255,255,0.15)',
+            }}
+            onFocus={(e) => {
+              e.target.style.borderColor = 'rgba(255,122,16,0.75)';
+              e.target.style.background = 'rgba(255,255,255,0.14)';
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = 'rgba(255,255,255,0.15)';
+              e.target.style.background = 'rgba(255,255,255,0.08)';
+            }}
           />
         </div>
       </div>
 
-      {/* Right: Live Clock + System Status + Notifications + Avatar */}
+      {/* Right: Clock + Status + Notifications + Avatar */}
       <div className="flex items-center gap-3.5 flex-shrink-0">
         {isSuperAdmin && (
-          <label className="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#4D524A]">
+          <label className="hidden sm:flex items-center gap-2 text-xs font-semibold text-white/60">
             <span className="sr-only">Selected business workspace</span>
             <select
               value={selectedBusinessId ?? ''}
               onChange={(event) => selectBusiness(event.target.value)}
-              className="max-w-48 rounded-xl border border-white/60 bg-white/70 backdrop-blur-md px-2.5 py-2 text-xs font-bold text-[#1F221D] outline-none focus:border-[#FF7A10]"
+              className="max-w-48 rounded-xl px-2.5 py-2 text-xs font-bold outline-none"
+              style={{
+                background: 'rgba(255,255,255,0.10)',
+                border: '1px solid rgba(255,255,255,0.18)',
+                color: '#fff',
+              }}
             >
               <option value="">Choose business</option>
-              {businesses.map((business) => <option key={business.id} value={business.id}>{business.name}</option>)}
+              {businesses.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </select>
           </label>
         )}
+
         <button
           type="button"
           onClick={onTakeTour}
           data-tour="take-tour"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#FF7A10]/30 bg-[#FFF2E8]/85 backdrop-blur-md px-2.5 py-2 text-xs font-bold text-[#E86000] transition-colors hover:bg-[#FFE6D5] sm:px-3 shadow-xs"
+          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold text-[#FF7A10] transition-colors sm:px-3"
+          style={{ background: 'rgba(255,122,16,0.15)', border: '1px solid rgba(255,122,16,0.30)' }}
           title="Start the guided tour"
         >
           <Compass className="h-4 w-4" />
           <span>Take tour</span>
         </button>
 
-        {/* Live System Status Pill */}
-        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#2E7D32]/10 backdrop-blur-md border border-[#2E7D32]/30 text-[11px] font-extrabold text-[#2E7D32]">
+        {/* Live System Status */}
+        <div
+          className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-extrabold text-emerald-400"
+          style={{ background: 'rgba(46,125,50,0.18)', border: '1px solid rgba(46,125,50,0.30)' }}
+        >
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>POS Active</span>
         </div>
 
-        {/* Live Clock Badge */}
-        <div className="hidden sm:flex flex-col items-end border-l border-white/50 pl-3.5">
+        {/* Live Clock */}
+        <div className="hidden sm:flex flex-col items-end border-l border-white/15 pl-3.5">
           <span className="text-xs font-black text-[#FF7A10] tracking-wider font-mono">
             {formatTime(time)}
           </span>
-          <span className="text-[9px] text-[#4D524A] font-bold uppercase tracking-wider">
+          <span className="text-[9px] text-white/45 font-bold uppercase tracking-wider">
             {formatDate(time)}
           </span>
         </div>
 
-        {/* Notifications Bell Button */}
-        <button className="relative p-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/60 text-[#4D524A] hover:text-[#FF7A10] hover:bg-[#FFF2E8] transition-all cursor-pointer shadow-xs">
+        {/* Notifications Bell */}
+        <button
+          className="relative p-2 rounded-xl text-white/60 hover:text-white transition-all cursor-pointer"
+          style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}
+        >
           <Bell className="w-4 h-4" />
           {notifications.length > 0 && (
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#FF7A10] rounded-full animate-pulse" />
           )}
         </button>
 
-        {/* User Profile Avatar */}
+        {/* User Profile */}
         <div className="flex items-center gap-2.5 pl-1">
           <Avatar name={userName || 'User'} size="md" />
           <div className="hidden md:flex flex-col text-left">
-            <span className="text-xs font-extrabold text-[#1F221D] leading-tight">{userName || 'User'}</span>
-            <span className="text-[10px] text-[#666A64] font-bold leading-none">{userRoleName || 'Staff'}</span>
+            <span className="text-xs font-extrabold text-white leading-tight">{userName || 'User'}</span>
+            <span className="text-[10px] text-white/50 font-bold leading-none">{userRoleName || 'Staff'}</span>
           </div>
         </div>
       </div>

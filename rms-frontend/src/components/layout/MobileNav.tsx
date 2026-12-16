@@ -44,7 +44,7 @@ export const MobileNav: React.FC = () => {
     .filter((item) => hasPermission(permissions, item.perm, item.path));
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-2xl border-t border-white/50 px-2 flex items-center justify-start gap-2 overflow-x-auto z-40 select-none shadow-lg">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 border-t border-white/12 px-2 flex items-center justify-start gap-2 overflow-x-auto z-40 select-none shadow-lg" style={{ background: 'rgba(5,5,5,0.80)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}>
       {mobileItems.map((item) => {
         const Icon = item.icon;
         const isActive = activePath === item.path || (activePath === '/' && item.path === '/dashboard');
@@ -75,7 +75,7 @@ export const MobileNav: React.FC = () => {
                   className={twMerge(
                     clsx('w-5 h-5 transition-colors', {
                       'text-[#FF7A10]': isActive,
-                      'text-[#666A64]': !isActive,
+                      'text-white/50': !isActive,
                     })
                   )}
                 />
@@ -83,7 +83,7 @@ export const MobileNav: React.FC = () => {
                   className={twMerge(
                     clsx('text-[9px] font-semibold mt-1 transition-colors', {
                       'text-[#FF7A10]': isActive,
-                      'text-[#666A64]': !isActive,
+                      'text-white/50': !isActive,
                     })
                   )}
                 >

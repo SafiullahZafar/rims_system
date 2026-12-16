@@ -6,9 +6,18 @@ import { loadEnv } from 'vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
-  plugins: [react()],
-  define: {
-    'import.meta.env.VITE_SUPER_ADMIN_NAME': JSON.stringify(env.SUPER_ADMIN ?? env.super_admin ?? ''),
-  },
+    plugins: [react()],
+    define: {
+      'import.meta.env.VITE_SUPER_ADMIN_NAME': JSON.stringify(env.SUPER_ADMIN ?? env.super_admin ?? ''),
+    },
+    server: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:8000',
+          changeOrigin: true,
+          secure: false,
+        },
+      },
+    },
   }
 })

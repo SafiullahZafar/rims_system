@@ -18,39 +18,39 @@ const statusConfig: Record<DisplayStatus, {
   bg: string; badge: string; dot: string; label: string; numberColor: string;
 }> = {
   available: {
-    bg: 'bg-white/20 backdrop-blur-md border-white/40 hover:border-[#2E7D32]/60 hover:bg-white/30 shadow-xs',
-    badge: 'bg-[#2E7D32]/10 text-[#2E7D32] border-[#2E7D32]/25',
-    dot: 'bg-[#2E7D32]',
+    bg: 'bg-white/08 backdrop-blur-md border-white/15 hover:border-emerald-400/50 hover:bg-white/14 shadow-xs',
+    badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+    dot: 'bg-emerald-400',
     label: 'Available',
-    numberColor: 'text-[#1F221D]',
+    numberColor: 'text-white',
   },
   occupied: {
-    bg: 'bg-white/25 backdrop-blur-md border-[#FF7A10]/40 hover:border-[#FF7A10]/70 hover:bg-white/35 shadow-xs',
-    badge: 'bg-[rgba(255,122,16,0.12)] text-[#FF7A10] border-[#FF7A10]/30',
+    bg: 'bg-white/10 backdrop-blur-md border-[#FF7A10]/35 hover:border-[#FF7A10]/60 hover:bg-white/14 shadow-xs',
+    badge: 'bg-[rgba(255,122,16,0.20)] text-[#FFB74D] border-[#FF7A10]/30',
     dot: 'bg-[#FF7A10] animate-pulse',
     label: 'Occupied',
     numberColor: 'text-[#FF7A10] font-semibold',
   },
   'order-ready': {
-    bg: 'bg-white/25 backdrop-blur-md border-[#C62828]/50 hover:border-[#C62828]/80 hover:bg-white/35 shadow-xs',
-    badge: 'bg-[#C62828]/10 text-[#C62828] border-[#C62828]/30',
-    dot: 'bg-[#C62828] animate-ping',
+    bg: 'bg-white/10 backdrop-blur-md border-red-400/50 hover:border-red-400/80 hover:bg-white/14 shadow-xs',
+    badge: 'bg-red-500/20 text-red-300 border-red-400/30',
+    dot: 'bg-red-400 animate-ping',
     label: 'Order Ready!',
-    numberColor: 'text-[#C62828] font-semibold',
+    numberColor: 'text-red-300 font-semibold',
   },
   served: {
-    bg: 'bg-white/25 backdrop-blur-md border-[#1565C0]/40 hover:border-[#1565C0]/70 hover:bg-white/35 shadow-xs',
-    badge: 'bg-[#1565C0]/10 text-[#1565C0] border-[#1565C0]/30',
-    dot: 'bg-[#1565C0] animate-pulse',
+    bg: 'bg-white/10 backdrop-blur-md border-blue-400/35 hover:border-blue-400/60 hover:bg-white/14 shadow-xs',
+    badge: 'bg-blue-500/20 text-blue-300 border-blue-400/30',
+    dot: 'bg-blue-400 animate-pulse',
     label: 'Food Served',
-    numberColor: 'text-[#1565C0] font-semibold',
+    numberColor: 'text-blue-300 font-semibold',
   },
   reserved: {
-    bg: 'bg-white/20 backdrop-blur-md border-white/40 hover:border-[#555754]/50 hover:bg-white/30 shadow-xs',
-    badge: 'bg-[#555754]/10 text-[#555754] border-[#555754]/30',
-    dot: 'bg-[#555754]',
+    bg: 'bg-white/08 backdrop-blur-md border-white/15 hover:border-white/30 hover:bg-white/12 shadow-xs',
+    badge: 'bg-white/10 text-white/50 border-white/20',
+    dot: 'bg-white/40',
     label: 'Reserved',
-    numberColor: 'text-[#555754]',
+    numberColor: 'text-white/60',
   },
 };
 
@@ -217,7 +217,7 @@ export const TablesScreen: React.FC = () => {
   };
 
   return (
-    <PageWrapper className="h-full overflow-y-auto p-6 pb-24 md:pb-6 scrollbar-none bg-[#F4F2F0]">
+    <PageWrapper className="h-full overflow-y-auto p-6 pb-24 md:pb-6 scrollbar-none bg-transparent">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div className="flex flex-wrap gap-2.5">
           {[
@@ -227,17 +227,17 @@ export const TablesScreen: React.FC = () => {
             { label: 'Food Served', count: counts.served,     border: 'border-[#1565C0]/20',  dot: 'bg-[#1565C0]' },
             { label: 'Reserved',    count: counts.reserved,   border: 'border-[#555754]/20',  dot: 'bg-[#555754]' },
           ].map((s) => (
-            <div key={s.label} className={`flex items-center gap-2 bg-white/35 backdrop-blur-md border ${s.border} rounded-2xl px-4 py-2.5 shadow-xs`}>
+            <div key={s.label} className={`flex items-center gap-2 backdrop-blur-md border ${s.border} rounded-2xl px-4 py-2.5 shadow-xs`} style={{ background: 'rgba(255,255,255,0.08)' }}>
               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${s.dot}`} />
-              <span className="text-sm font-semibold text-[#1F221D]">{s.count}</span>
-              <span className="text-xs text-[#555754] font-medium">{s.label}</span>
+              <span className="text-sm font-semibold text-white">{s.count}</span>
+              <span className="text-xs text-white/50 font-medium">{s.label}</span>
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-1 bg-white/75 backdrop-blur-md border border-white/60 rounded-2xl p-1 self-start md:self-auto shadow-xs">
+        <div className="flex items-center gap-1 backdrop-blur-md border border-white/15 rounded-2xl p-1 self-start md:self-auto shadow-xs" style={{ background: 'rgba(255,255,255,0.08)' }}>
           {sections.map((sec) => (
             <button key={sec} onClick={() => setFilterSection(sec)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${filterSection === sec ? 'bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white shadow-sm' : 'text-[#4D524A] hover:text-[#1F221D] hover:bg-white/60'}`}>
+              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${filterSection === sec ? 'bg-gradient-to-r from-[#FF7A10] to-[#E86000] text-white shadow-sm' : 'text-white/50 hover:text-white hover:bg-white/10'}`}>
               {sec === 'All' ? 'All Zones' : `Zone ${sec}`}
             </button>
           ))}
@@ -270,18 +270,18 @@ export const TablesScreen: React.FC = () => {
                 className={`w-full relative aspect-square md:aspect-auto md:h-44 flex flex-col items-center justify-between p-4 rounded-2xl border-2 text-center transition-all duration-300 active:scale-95 cursor-pointer ${cfg.bg}`}
               >
                 <div className="w-full flex items-center justify-between">
-                  <span className="text-[10px] font-medium text-[#555754] uppercase tracking-widest">Z-{table.section}</span>
+                  <span className="text-[10px] font-medium text-white/40 uppercase tracking-widest">Z-{table.section}</span>
                   <span className="relative flex items-center justify-center w-3 h-3">
                     <span className={`w-2 h-2 rounded-full ${cfg.dot}`} />
                   </span>
                 </div>
                 <div className="my-auto flex flex-col items-center justify-center">
                   <span className={`text-4xl font-semibold tracking-tight transition-transform duration-300 group-hover:scale-110 ${cfg.numberColor}`}>{table.number ?? table.id}</span>
-                  <span className="flex items-center gap-1 text-[10px] text-[#555754] font-medium mt-1 uppercase tracking-wider">
+                  <span className="flex items-center gap-1 text-[10px] text-white/40 font-medium mt-1 uppercase tracking-wider">
                     <Users className="w-2.5 h-2.5" /> {table.seats} Pax
                   </span>
                 </div>
-                <div className="w-full min-h-[24px] flex items-center justify-center pt-1 border-t border-[#1F221D]/06">
+                <div className="w-full min-h-[24px] flex items-center justify-center pt-1" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                   {(displayStatus === 'occupied' || displayStatus === 'order-ready' || displayStatus === 'served') && table.amount ? (
                     <span className={`text-xs font-semibold font-mono tracking-tight px-2 py-0.5 rounded-md border ${
                       displayStatus === 'order-ready' ? 'text-[#C62828] bg-[#C62828]/05 border-[#C62828]/20' :

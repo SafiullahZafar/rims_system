@@ -4,6 +4,22 @@ import { api, DemoActivity } from '../../services/api';
 
 const formatDateTime = (value: string) => new Date(value).toLocaleString();
 
+const glass: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.08)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  borderRadius: 16,
+};
+
+const darkPanel: React.CSSProperties = {
+  background: 'rgba(0,0,0,0.40)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid rgba(255,255,255,0.10)',
+  borderRadius: 16,
+};
+
 export const DemoActivityScreen: React.FC = () => {
   const [visitors, setVisitors] = useState<DemoActivity[]>([]);
   const [error, setError] = useState('');
@@ -15,8 +31,8 @@ export const DemoActivityScreen: React.FC = () => {
       setVisitors(await api.getDemoActivity());
       setError('');
       setLastUpdated(new Date());
-    } catch (loadError: unknown) {
-      setError(loadError instanceof Error ? loadError.message : 'Unable to load demo activity.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Unable to load demo activity.');
     } finally {
       setLoading(false);
     }
@@ -28,65 +44,134 @@ export const DemoActivityScreen: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [refresh]);
 
-  const totalActions = visitors.reduce((total, visitor) => total + visitor.logs_count, 0);
+  const totalActions = visitors.reduce((t, v) => t + v.logs_count, 0);
 
   return (
     <div className="flex-1 overflow-y-auto p-5 md:p-8 space-y-6">
+      {/* Header */}
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-black text-[#1F221D]">Demo activity</h1>
-          <p className="text-sm text-[#666A64] mt-1">Demo visitors and their actions only. This list refreshes every 10 seconds.</p>
-          {lastUpdated && <p className="text-xs text-[#8A8D87] mt-1">Last updated {lastUpdated.toLocaleTimeString()}</p>}
+          <h1 className="text-xl font-black text-white">Demo Activity</h1>
+          <p className="text-sm text-white/50 mt-1">Demo visitors and their actions. Refreshes every 10 s.</p>
+          {lastUpdated && (
+            <p className="text-xs text-white/35 mt-1">Last updated {lastUpdated.toLocaleTimeString()}</p>
+          )}
         </div>
-        <button onClick={() => void refresh()} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-[#E9E5E1] bg-white px-3 py-2 text-xs font-bold text-[#1F221D] disabled:opacity-60">
+        <button
+          onClick={() => void refresh()}
+          disabled={loading}
+          className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white/70 hover:text-white transition-all disabled:opacity-50"
+          style={glass}
+        >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       </header>
 
-      {error && <p role="alert" className="rounded-xl bg-red-50 border border-red-200 p-3 text-sm text-red-700">{error}</p>}
+      {/* Error */}
+      {error && (
+        <p role="alert" className="rounded-xl px-4 py-3 text-sm font-semibold text-red-300"
+          style={{ background: 'rgba(198,40,40,0.18)', border: '1px solid rgba(198,40,40,0.30)' }}>
+          {error}
+        </p>
+      )}
 
+      {/* Stats */}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex items-center gap-3 rounded-xl border border-[#E9E5E1] bg-white p-4">
-          <Users className="h-5 w-5 text-[#FF7A10]" />
-          <div><p className="text-xs text-[#666A64]">Demo visitors</p><p className="text-lg font-black text-[#1F221D]">{visitors.length}</p></div>
-        </div>
-        <div className="flex items-center gap-3 rounded-xl border border-[#E9E5E1] bg-white p-4">
-          <Activity className="h-5 w-5 text-[#FF7A10]" />
-          <div><p className="text-xs text-[#666A64]">Recorded actions</p><p className="text-lg font-black text-[#1F221D]">{totalActions}</p></div>
-        </div>
+        {[
+          { icon: Users,    label: 'Demo visitors',     value: visitors.length },
+          { icon: Activity, label: 'Recorded actions',  value: totalActions },
+        ].map(({ icon: Icon, label, value }) => (
+          <div key={label} className="flex items-center gap-4 p-5 rounded-2xl" style={glass}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ background: 'rgba(255,122,16,0.18)', border: '1px solid rgba(255,122,16,0.28)' }}>
+              <Icon className="h-5 w-5 text-[#FF7A10]" />
+            </div>
+            <div>
+              <p className="text-xs text-white/50 font-medium">{label}</p>
+              <p className="text-2xl font-black text-white">{value}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-[#E9E5E1] bg-white">
+      {/* Table */}
+      <section className="rounded-2xl overflow-hidden" style={glass}>
+        <div className="px-5 py-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+          <h2 className="font-bold text-white">Visitor Log</h2>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F7F5F2] text-[11px] uppercase tracking-wide text-[#666A64]">
-              <tr><th className="p-4">Demo user</th><th className="p-4">IP address</th><th className="p-4">Session started</th><th className="p-4">Last active</th><th className="p-4">Activity logs</th></tr>
+            <thead style={{ background: 'rgba(0,0,0,0.30)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr>
+                {['Demo User', 'IP Address', 'Session Started', 'Last Active', 'Activity Logs'].map((h) => (
+                  <th key={h} className="px-5 py-3 text-[10px] font-extrabold uppercase tracking-wider text-white/40">{h}</th>
+                ))}
+              </tr>
             </thead>
             <tbody>
+              {!loading && visitors.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-5 py-10 text-center text-sm text-white/40">
+                    No demo visitors yet. A user appears here after opening the demo.
+                  </td>
+                </tr>
+              )}
               {visitors.map((visitor) => (
-                <tr key={visitor.id} className="border-t border-[#E9E5E1] align-top">
-                  <td className="p-4 font-bold text-[#1F221D]">{visitor.name}</td>
-                  <td className="p-4 text-[#666A64]">{visitor.ip_address ?? 'Unavailable'}</td>
-                  <td className="p-4 whitespace-nowrap text-[#666A64]">{formatDateTime(visitor.started_at)}</td>
-                  <td className="p-4 whitespace-nowrap text-[#666A64]"><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" />{formatDateTime(visitor.last_seen_at)}</span></td>
-                  <td className="p-4">
+                <tr key={visitor.id} className="align-top transition-colors"
+                  style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLTableRowElement).style.background = 'rgba(255,255,255,0.05)')}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLTableRowElement).style.background = 'transparent')}>
+                  <td className="px-5 py-4 font-bold text-white">{visitor.name}</td>
+                  <td className="px-5 py-4 text-white/50 font-mono text-xs">{visitor.ip_address ?? 'Unavailable'}</td>
+                  <td className="px-5 py-4 whitespace-nowrap text-white/50 text-xs">{formatDateTime(visitor.started_at)}</td>
+                  <td className="px-5 py-4 whitespace-nowrap text-white/50 text-xs">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock3 className="h-3.5 w-3.5 text-[#FF7A10]" />
+                      {formatDateTime(visitor.last_seen_at)}
+                    </span>
+                  </td>
+                  <td className="px-5 py-4">
                     <details className="min-w-44">
-                      <summary className="cursor-pointer font-bold text-[#FF7A10]">View logs ({visitor.logs_count})</summary>
-                      <div className="mt-3 max-h-80 min-w-[32rem] overflow-auto rounded-lg border border-[#E9E5E1]">
+                      <summary className="cursor-pointer font-bold text-[#FF7A10] hover:text-[#FFB74D] transition-colors text-xs">
+                        View logs ({visitor.logs_count})
+                      </summary>
+                      <div className="mt-3 max-h-80 min-w-[32rem] overflow-auto rounded-xl" style={darkPanel}>
                         <table className="w-full text-left text-xs">
-                          <thead className="sticky top-0 bg-[#F7F5F2] text-[#666A64]"><tr><th className="p-2">Action</th><th className="p-2">Path</th><th className="p-2">IP address</th><th className="p-2">Time</th></tr></thead>
+                          <thead style={{ background: 'rgba(0,0,0,0.40)', borderBottom: '1px solid rgba(255,255,255,0.08)', position: 'sticky', top: 0 }}>
+                            <tr>
+                              {['Action', 'Path', 'IP', 'Time'].map((h) => (
+                                <th key={h} className="px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-white/40">{h}</th>
+                              ))}
+                            </tr>
+                          </thead>
                           <tbody>
-                            {visitor.logs.map((log) => <tr key={log.id} className="border-t border-[#E9E5E1]"><td className="p-2 font-bold">{log.method}</td><td className="p-2 font-mono">{log.path}</td><td className="p-2">{log.ip_address ?? 'Unavailable'}</td><td className="p-2 whitespace-nowrap">{formatDateTime(log.created_at)}</td></tr>)}
-                            {visitor.logs.length === 0 && <tr><td colSpan={4} className="p-3 text-center text-[#666A64]">No activity recorded for this visit.</td></tr>}
+                            {visitor.logs.map((log) => (
+                              <tr key={log.id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                                <td className="px-3 py-2 font-bold text-[#FF7A10]">{log.method}</td>
+                                <td className="px-3 py-2 font-mono text-white/70">{log.path}</td>
+                                <td className="px-3 py-2 text-white/40">{log.ip_address ?? '—'}</td>
+                                <td className="px-3 py-2 whitespace-nowrap text-white/40">{formatDateTime(log.created_at)}</td>
+                              </tr>
+                            ))}
+                            {visitor.logs.length === 0 && (
+                              <tr>
+                                <td colSpan={4} className="px-3 py-4 text-center text-white/30">
+                                  No activity recorded for this visit.
+                                </td>
+                              </tr>
+                            )}
                           </tbody>
                         </table>
-                        {visitor.logs_count > visitor.logs.length && <p className="p-2 text-center text-[11px] text-[#666A64]">Showing the latest {visitor.logs.length} of {visitor.logs_count} actions.</p>}
+                        {visitor.logs_count > visitor.logs.length && (
+                          <p className="px-3 py-2 text-center text-[11px] text-white/30">
+                            Showing latest {visitor.logs.length} of {visitor.logs_count} actions.
+                          </p>
+                        )}
                       </div>
                     </details>
                   </td>
                 </tr>
               ))}
-              {!loading && visitors.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-[#666A64]">No demo visitors yet. A user appears here after opening the demo.</td></tr>}
             </tbody>
           </table>
         </div>

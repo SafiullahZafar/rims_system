@@ -37,7 +37,7 @@ export const DashboardScreen: React.FC = () => {
   const occupancyPct = tables.length > 0 ? Math.round((occupiedCount / tables.length) * 100) : 0;
 
   return (
-    <PageWrapper className="h-full overflow-y-auto bg-white">
+    <PageWrapper className="h-full overflow-y-auto bg-transparent">
       <div className="p-6 max-w-[1700px] mx-auto flex flex-col gap-6 pb-24 md:pb-8">
         {/* Top Row: 4 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
