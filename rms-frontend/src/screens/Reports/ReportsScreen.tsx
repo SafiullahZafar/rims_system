@@ -19,11 +19,6 @@ const glass: React.CSSProperties = {
   borderRadius: 20,
 };
 
-const darkPanel: React.CSSProperties = {
-  background: 'rgba(0,0,0,0.35)',
-  border: '1px solid rgba(255,255,255,0.08)',
-  borderRadius: 14,
-};
 
 const inputSt: React.CSSProperties = {
   background: 'rgba(255,255,255,0.08)',
